@@ -38,7 +38,8 @@
   .tab{flex:1;min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .08s ease}
   .tab:active{transform:scale(.97)} .tab.on{color:#fff;border-color:transparent}
   .tab.on.a{background:var(--A)} .tab.on.b{background:var(--B)} .tab.on.c{background:var(--C)} .tab.on.d{background:var(--D);color:#062019} .tab.on.p{background:var(--P)} .tab.on.g{background:var(--G);color:#1a0f05} .tab.on.r{background:var(--R);color:#0f1a08} .tab.on.w{background:var(--W);color:#1a1206} .tab.on.k{background:var(--K);color:#06202a} .tab.on.x{background:var(--X);color:#1a0612} .tab.on.y{background:var(--Y);color:#1a1d05}
-  .locsw{display:flex;gap:8px;margin:12px 0 4px} .locsw button{flex:1;min-height:42px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:11px;font-size:14px;font-weight:700;cursor:pointer} .locsw button.on{background:var(--panel2);color:var(--text);border-color:var(--X)}
+  .locsw{display:flex;gap:8px;margin:12px 0 4px} .locsw button{flex:1;min-height:42px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:11px;font-size:14px;font-weight:700;cursor:pointer} .gsw button{font-size:12.5px;line-height:1.2;padding:4px 6px}.gdone{display:inline-block;min-width:16px;padding:0 4px;margin-left:2px;border-radius:8px;background:var(--X);color:#fff;font-size:11px}
+.locsw button.on{background:var(--panel2);color:var(--text);border-color:var(--X)}
   .absblk{margin:18px 2px 6px;font-size:13px;font-weight:800;color:var(--X)} .absblk span{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:2px}
   .sessname{font-size:14px;font-weight:700;margin:12px 2px 0}
   .sstats{display:flex;gap:8px;margin:10px 0 2px}
@@ -1267,6 +1268,13 @@ function renderEntreno(){
   const opt=S.items.filter(it=>it.opt&&!it.pre&&!it.grp&&!isHidden(current,it.id));
   const pre=all.filter(it=>it.pre);
   const hidden=S.items.filter(it=>isHidden(current,it.id));
+  if(S.grip){const gi=Math.min(GRIP_BLK.length-1,Math.max(0,+(data.gripBlk||0)));const B=GRIP_BLK[gi];
+    h+=`<div class="locsw gsw">${GRIP_BLK.map((b,k)=>{const n=all.filter(it=>b.ids.includes(it.id)&&filled(recOf(activeDate,current,it.id))).length;return `<button data-gblk="${k}" class="${k===gi?'on':''}">${b.ic} ${b.s}${n?` <span class="gdone">${n}</span>`:''}</button>`;}).join('')}</div>`;
+    const its=all.filter(it=>B.ids.includes(it.id));const cnt=its.filter(it=>filled(recOf(activeDate,current,it.id))).length;
+    h+=`<div class="absblk">${B.t}<span>${B.h}</span></div><div class="meta"><div class="sub">${its.length} ejercicios</div><div class="prog" id="prog"><b>${cnt}</b>/${its.length} registrados</div></div>`;
+    its.forEach(it=>{h+=exHTML(it);});
+    const rest=all.filter(it=>!GRIP_BLK.some(b=>b.ids.includes(it.id)));rest.forEach(it=>{h+=exHTML(it);});
+    h+=noteHTML()+`<div class="save-note">Editas el día de arriba. <b>Se guarda solo.</b></div>`;viewEl.innerHTML=h;bindEntreno();return;}
   let cnt=0;all.forEach(it=>{if(filled(recOf(activeDate,current,it.id)))cnt++;});
   h+=`<div class="meta"><div class="sub">${all.length} ejercicios</div><div class="prog" id="prog"><b>${cnt}</b>/${all.length} registrados</div></div>`;
   if(pre.length){h+=`<div class="opt-head"><b>Antes de empezar.</b> ${current==='D'?'Calentamiento de hombros: 2 series, una pasiva y una activa.':'Activación del hombro en polea, 2-3 minutos.'} Cuenta como un ejercicio más de la sesión. Si al llegar hay una máquina libre que te interesa, aprovéchala y haz esto en cuanto puedas (nunca al final).</div>`;pre.forEach(it=>{h+=exHTML(it);});}
@@ -1358,6 +1366,7 @@ function bindEntreno(){
   viewEl.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>{activeDate=shiftDate(activeDate,parseInt(b.dataset.dd,10));renderEntreno();});
   const th=viewEl.querySelector('[data-today]');if(th)th.onclick=()=>{activeDate=todayKey();renderEntreno();};
   viewEl.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{current=t.dataset.sess;renderEntreno();updateRestBar();});
+  viewEl.querySelectorAll('[data-gblk]').forEach(b=>b.onclick=()=>{data.gripBlk=+b.dataset.gblk;queueSave();renderEntreno();});
   viewEl.querySelectorAll('[data-absloc]').forEach(b=>b.onclick=()=>{data.absLoc=b.dataset.absloc;queueSave();renderEntreno();});
   viewEl.querySelectorAll('.sstats input').forEach(inp=>inp.addEventListener('input',()=>setMeta(activeDate,current,inp.dataset.meta,inp.value)));
   viewEl.querySelectorAll('[data-cf]').forEach(inp=>inp.addEventListener('input',()=>{const d=data.days[activeDate]=data.days[activeDate]||{};const c=d[current]=d[current]||{};
@@ -1860,9 +1869,9 @@ function rsPlanHTML(stats){const st=planStatus();const n=st.today.length?st.done
 let rsMusOff=0,rsMusMode='wk';
 function rsFirstDay(){const ds=Object.keys(data.days).filter(d=>daySessions(d).length).sort();return ds[0]||todayKey();}
 /* series directas por músculo entre dos fechas (incluidas) */
-const GRIP_BLK=[{t:'Bloque 1 · agarre y cuello',h:'Unos 10-12 min. Agarre 2-3 días por semana, mejor no el día antes de la C. Cuello con el estómago vacío.',ids:['gripR','gripL','fingerextR','fingerextL','neckflex','neckext','necklat']},
- {t:'Bloque 2 · pierna y control',h:'Unos 15 min. Tras un día de pierna o en descanso. Nunca el día antes de la B o la D.',ids:['tibialis','peroneal','wallsit','hollow','wallhs','pistol','slowpushup']},
- {t:'Bloque 3 · torre y brazos',h:'Unos 20-25 min, 2 veces por semana, en descanso o tras un día de pierna. Nunca el día antes de la A o la C: cansa espalda, pecho y brazos.',ids:['deadhang','scappull','tpullband','negpullup','tdips','tknee','crosshammer','conccurl','ohtri1']}];
+const GRIP_BLK=[{ic:'✊',s:'Agarre y cuello',t:'Bloque 1 · agarre y cuello',h:'Unos 10-12 min. Agarre 2-3 días por semana, mejor no el día antes de la C. Cuello con el estómago vacío.',ids:['gripR','gripL','fingerextR','fingerextL','neckflex','neckext','necklat']},
+ {ic:'🦵',s:'Pierna y control',t:'Bloque 2 · pierna y control',h:'Unos 15 min. Tras un día de pierna o en descanso. Nunca el día antes de la B o la D.',ids:['tibialis','peroneal','wallsit','hollow','wallhs','pistol','slowpushup']},
+ {ic:'🏋️',s:'Torre y brazos',t:'Bloque 3 · torre y brazos',h:'Unos 20-25 min, 2 veces por semana, en descanso o tras un día de pierna. Nunca el día antes de la A o la C: cansa espalda, pecho y brazos.',ids:['deadhang','scappull','tpullband','negpullup','tdips','tknee','crosshammer','conccurl','ohtri1']}];
 function rsMusCount(from,to){const cnt={};Object.keys(data.days).filter(dt=>dt>=from&&dt<=to).forEach(dt=>{const d=data.days[dt]||{};
     RS_KS.forEach(k=>{if(k==='GRIP')return;Object.entries(d[k]||{}).forEach(([id,r])=>{const m=RS_MUS[id];if(m)cnt[m]=(cnt[m]||0)+workSets(r).length;});});
     const g=d.GRIP||{};const gs=Math.max(workSets(g.gripR).length,workSets(g.gripL).length)+Math.max(workSets(g.fingerextR).length,workSets(g.fingerextL).length);if(gs)cnt['Antebrazo']=(cnt['Antebrazo']||0)+gs;const ts=workSets(g.tibialis).length;if(ts)cnt['Tibial']=(cnt['Tibial']||0)+ts;['neckflex','neckext','necklat'].forEach(k=>{const n=workSets(g[k]).length;if(n)cnt['Cuello']=(cnt['Cuello']||0)+n;});const pn=workSets(g.peroneal).length;if(pn)cnt['Peroneos']=(cnt['Peroneos']||0)+pn;['wallsit','hollow','wallhs','pistol','slowpushup','deadhang','scappull','negpullup','tpullband','tdips','tknee','crosshammer','conccurl','ohtri1'].forEach(k=>{const n=workSets(g[k]).length;const m=RS_MUS[k];if(n&&m)cnt[m]=(cnt[m]||0)+n;});});return cnt;}
