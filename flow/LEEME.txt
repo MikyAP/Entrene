@@ -1,0 +1,10 @@
+Imágenes de ejercicios Flow (Flow Exercise Dataset)
+https://github.com/ozansozuozgit/flow-exercise-dataset
+
+- 1.257 ejercicios, 3 fotogramas cada uno: <id>/frame-00.svg, frame-01.svg, frame-02.svg
+  (la animación va 0 → 1 → 2 → 1).
+- exercises.json: ficha de cada ejercicio (nombre en inglés, músculos, material, instrucciones).
+- Ilustraciones: dominio público (CC0, ver ARTWORK-LICENSE). Datos: MIT (ver LICENSE).
+
+Esta carpeta va junto al index.html de la app (Mi_Entreno). En Ajustes > Imágenes
+de los ejercicios se elige entre las actuales, Flow estático o Flow animado.
