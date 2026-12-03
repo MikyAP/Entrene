@@ -79,6 +79,9 @@
   @keyframes fa1{0%{opacity:0}25%{opacity:1}50%{opacity:0}75%{opacity:1}100%{opacity:1}}
   @keyframes fa2{0%{opacity:0}50%{opacity:1}75%{opacity:0}100%{opacity:0}}
   .demo-gif{display:block;flex:1;min-width:0}
+  .demo-pick{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:7px}
+  .demo-pick button{font:inherit;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);cursor:pointer}
+  .demo-pick button.on{border-color:var(--work);color:var(--text)} .demo-pick button.mine::after{content:' ●';color:var(--work);font-size:9px} .demo-pick .rst{border-style:dashed}
   .demo-gif img{display:block;width:100%;height:200px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px}
   .cfg-img{grid-template-columns:1fr 1fr} .cfg-img .cfg-opt{background:var(--panel2);color:var(--text);align-items:center;text-align:center;gap:4px} .cfg-img .cfg-opt small{font-weight:500;font-size:11px;color:var(--muted)}
   .cfg-sh h3.cfg-h2{margin-top:20px}
@@ -661,9 +664,8 @@ function flowDemoHTML(it,mode){
 }
 const DEMO_ONE=['sideplank','plank','deadhang','wallsit','hollow','wallhs'];
 /* si un GIF de ExerciseDB no carga (sin internet o servidor caído), ese ejercicio pasa a Flow animado o a la imagen de siempre */
-function edbFail(el){const box=el.closest('.demo-pair');const it=EX[el.dataset.ex];if(box&&it)box.outerHTML=demoHTML(it,'flowan')||'';}
-function demoHTML(it,force){
-  let mode=force||imgMode();
+function edbFail(el){const box=el.closest('.demo-wrap');const it=EX[el.dataset.ex];if(box&&it)box.outerHTML=demoHTML(it,'flowan');}
+function demoCore(it,mode){
   if(mode==='edb'){if(EDB[it.id])return `<div class="demo-pair"><div class="demo-gif"><img loading="lazy" src="${EDBBASE+EDB[it.id]}.gif" data-ex="${it.id}" alt="${esc(IMGALT[it.id]||it.name)} — animación" onerror="edbFail(this)"><span class="demo-cap">GIF: ExerciseDB · AscendAPI</span></div></div>`;mode='flowan';}
   if(mode!=='actual'&&FLOW[it.id]&&!FLOW_FAIL)return flowDemoHTML(it,mode);
   const imgs=EXIMG[it.id]; if(!imgs)return '';
@@ -672,6 +674,16 @@ function demoHTML(it,force){
   return `<div class="demo-pair"><a class="demo-shot" href="${imgSrc(imgs[0])}" target="_blank" rel="noopener"><img loading="lazy" src="${imgSrc(imgs[0])}" alt="${alt} — inicio"><span class="demo-cap">Inicio</span></a><a class="demo-shot" href="${imgSrc(imgs[1])}" target="_blank" rel="noopener"><img loading="lazy" src="${imgSrc(imgs[1])}" alt="${alt} — final"><span class="demo-cap">Final</span></a></div>`;
 }
 
+/* imagen elegida por ejercicio (data.imgEx[id]); si no hay, manda el ajuste general */
+const PICK_LBL={actual:'📷 Actual',flowst:'🖼 Flow',flowan:'🎞 Animado',edb:'🎬 GIF'};
+function imgAvail(id){const a=[];if(EXIMG[id])a.push('actual');if(FLOW[id])a.push('flowst','flowan');if(EDB[id])a.push('edb');return a;}
+function exImgMode(id){const c=(data.imgEx||{})[id];return c&&imgAvail(id).includes(c)?c:imgMode();}
+function demoHTML(it,force){const sel=exImgMode(it.id),av=imgAvail(it.id),mine=!!(data.imgEx||{})[it.id]&&av.includes(data.imgEx[it.id]);
+  const core=demoCore(it,force||sel);
+  const pick=av.length>1?`<div class="demo-pick">${av.map(m=>`<button class="${m===sel?'on':''}${m===sel&&mine?' mine':''}" onclick="setExImg('${it.id}','${m}')">${PICK_LBL[m]}</button>`).join('')}${mine?`<button class="rst" onclick="setExImg('${it.id}','')">↺ General</button>`:''}</div>`:'';
+  return core||pick?`<div class="demo-wrap" data-dx="${it.id}">${core}${pick}</div>`:'';}
+function setExImg(id,m){data.imgEx=data.imgEx||{};if(m)data.imgEx[id]=m;else delete data.imgEx[id];queueSave();
+  const it=EX[id];document.querySelectorAll(`.demo-wrap[data-dx="${id}"]`).forEach(b=>{b.outerHTML=demoHTML(it);});}
 const SKEYS=['A','B','C','D','ABS','POOL','PADEL','GRIP','RUN','WALK','BIKE'];
 const LEGACY={PUSH:{name:'Empuje (plan anterior)'},PULL:{name:'Tirón (plan anterior)'},LEGS:{name:'Pierna (plan anterior)'}};
 const ALLS=['A','B','C','D','PUSH','PULL','LEGS','ABS','GRIP'];
@@ -931,9 +943,10 @@ function openSettings(){const ov=document.createElement('div');ov.className='cfg
   ov.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.th);try{localStorage.setItem(THEME_KEY,themeName);}catch(e){}
     ov.querySelectorAll('[data-th]').forEach(x=>x.classList.toggle('on',x.dataset.th===themeName));render();});
   ov.querySelectorAll('[data-im]').forEach(b=>b.onclick=()=>{data.imgMode=b.dataset.im;FLOW_FAIL=false;queueSave();
-    ov.querySelectorAll('[data-im]').forEach(x=>x.classList.toggle('on',x.dataset.im===imgMode()));render();});}
+    ov.querySelectorAll('[data-im]').forEach(x=>x.classList.toggle('on',x.dataset.im===imgMode()));render();});
+  const rb=ov.querySelector('[data-imreset]');if(rb)rb.onclick=()=>{data.imgEx={};queueSave();rb.remove();render();};}
 function imgCfgHTML(){const m=imgMode();
-  return `<h3 class="cfg-h2">🖼 Imágenes de los ejercicios</h3><p><b>Flow</b>: ilustraciones libres guardadas en la carpeta <b>flow/</b> junto a la app. <b>ExerciseDB</b>: GIFs a color que se cargan de su web (versión gratuita, uso personal, GIFs: ExerciseDB · AscendAPI); sin internet pasa a Flow. Si un ejercicio no está (bayesiano, tibial, cuello…), se ve la imagen de siempre. Se guarda con tus datos.</p>${FLOW_FAIL?'<p style="color:var(--work)">No encuentro la carpeta flow/ junto a la app: de momento se ven las imágenes de siempre.</p>':''}<div class="cfg-grid cfg-img">${Object.entries(IMG_MODES).map(([k,[ic,t,d]])=>`<button class="cfg-opt${k===m?' on':''}" data-im="${k}"><span style="font-size:20px">${ic}</span>${t}<small>${d}</small></button>`).join('')}</div>`;}
+  return `<h3 class="cfg-h2">🖼 Imágenes de los ejercicios</h3><p><b>Flow</b>: ilustraciones libres guardadas en la carpeta <b>flow/</b> junto a la app. <b>ExerciseDB</b>: GIFs a color que se cargan de su web (versión gratuita, uso personal, GIFs: ExerciseDB · AscendAPI); sin internet pasa a Flow. Si un ejercicio no está (bayesiano, tibial, cuello…), se ve la imagen de siempre. Se guarda con tus datos.</p>${FLOW_FAIL?'<p style="color:var(--work)">No encuentro la carpeta flow/ junto a la app: de momento se ven las imágenes de siempre.</p>':''}<div class="cfg-grid cfg-img">${Object.entries(IMG_MODES).map(([k,[ic,t,d]])=>`<button class="cfg-opt${k===m?' on':''}" data-im="${k}"><span style="font-size:20px">${ic}</span>${t}<small>${d}</small></button>`).join('')}</div><p style="margin-top:10px">En cada ejercicio, debajo de la imagen, puedes elegir otra solo para ese ejercicio (se marca con ●).</p>${(()=>{const n=Object.keys(data.imgEx||{}).length;return n?`<button class="cfg-close" data-imreset>↺ Quitar elecciones por ejercicio (${n})</button>`:'';})()}`;}
 
 function heatLevel(v){return !v?0:v<2?1:v<4?2:v<6.5?3:4;}
 /* Kilos: mancuernas apuntadas por unidad cuentan ×2; prensa suma la máquina; "/ lado" o "/ pierna" cuenta los dos lados */
