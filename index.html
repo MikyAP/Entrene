@@ -101,6 +101,9 @@
   .pfoot{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);margin-top:4px}
   .pfoot button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;cursor:pointer}
   .pempty{color:var(--muted);font-size:13px;padding:6px 2px}
+  .psend textarea{width:100%;box-sizing:border-box;min-height:58px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;font-size:14px;padding:8px 10px;resize:vertical;margin:6px 0 8px}
+  .psend .pbtn{width:100%;min-height:46px;border:0;border-radius:12px;background:var(--work);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+  .psend small{display:block;color:var(--muted);font-size:11.5px;margin-top:6px}
   .cgoal{margin:6px 0 2px;font-size:13px;background:color-mix(in srgb,var(--work) 14%,transparent);border:1px solid color-mix(in srgb,var(--work) 40%,transparent);border-radius:10px;padding:7px 10px}
   #bnav button[data-v="plan"]{position:relative} #bnav .pdotn{position:absolute;top:6px;right:calc(50% - 16px);width:8px;height:8px;border-radius:50%;background:var(--work)}
   .mtabs{margin-top:14px}
@@ -1376,6 +1379,10 @@ function renderPlan(){const t=todayKey();const tm=new Date(t+'T12:00');tm.setDat
   let h=`<div class="pl-wrap"><div class="pcard"><div class="pcard-h"><b>📅 Plan</b><small>${cw==='madre'?'🏠 Semana en casa de tu madre · rueda, 5 kg':'🏠 Semana en casa de tu padre · torre, hasta 12,5 kg'}</small></div>
     ${planDayHTML(t,'Hoy · '+fd(t),false)}${planDayHTML(m,'Mañana · '+fd(m),true)}
     <div class="pfoot"><span>${up?'Actualizado '+up.toLocaleDateString('es-ES',{day:'numeric',month:'short'})+' '+up.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}):'Sin descargar aún'}</span><button data-preload>↻ Actualizar</button></div></div>
+    <div class="pcard psend"><div class="pcard-h"><b>📤 Enviar a Claude</b><small>${data.planSent?'Último envío: '+new Date(data.planSent+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'Aún no has enviado nada'}</small></div>
+      <textarea id="psNote" placeholder="Nota opcional: mañana no puedo ir, tengo pádel, me molesta…"></textarea>
+      <button class="pbtn" data-psend>📤 Copiar datos y abrir el chat</button>
+      <small>Copia lo apuntado desde el último envío (con tu nota) y abre el chat. Allí solo tienes que pegar y enviar.</small></div>
     <div class="pcard"><div class="pcard-h"><b>📊 Esta semana</b><small>De lunes a domingo</small></div>${weekQuotas(t)}</div>
     <p class="save-note">El plan lo actualiza Claude según lo que le cuentes. Toca un elemento para ir a esa sesión; el círculo se marca solo al apuntar, o tócalo si lo hiciste sin apuntarlo.</p></div>`;
   viewEl.innerHTML=h;
@@ -1383,7 +1390,16 @@ function renderPlan(){const t=todayKey();const tm=new Date(t+'T12:00');tm.setDat
   viewEl.querySelectorAll('[data-pgo]').forEach(b=>b.onclick=()=>{const [dt,i]=b.dataset.pgo.split('|');const it=PLANDATA.days[dt].items[+i];
     if(it.t==='gym'&&SESSIONS[it.s]){current=it.s;}else if(it.t==='casa'){current='GRIP';data.gripBlk=it.ids&&it.ids.length?'hoy':(it.b!=null?it.b:data.gripBlk);}else if(it.t==='pool'){current='POOL';}else return;
     activeDate=dt;view='entreno';render();window.scrollTo(0,0);});
-  const r=viewEl.querySelector('[data-preload]');if(r)r.onclick=()=>{r.textContent='Cargando…';loadPlan(true);};}
+  const r=viewEl.querySelector('[data-preload]');if(r)r.onclick=()=>{r.textContent='Cargando…';loadPlan(true);};
+  const ps=viewEl.querySelector('[data-psend]');if(ps)ps.onclick=()=>sendToClaude(ps);}
+const CLAUDE_CHAT='https://claude.ai/code/session_01EnDQDvkCxmwYHSWuk3Lmpc';
+function sendToClaude(btn){const t=todayKey();let from=data.planSent;if(!from){const d=new Date(t+'T12:00');d.setDate(d.getDate()-3);from=dkey(d);}
+  const note=(document.getElementById('psNote')||{}).value||'';
+  const txt=buildReport(from)+(note.trim()?'\nNOTA PARA CLAUDE: '+note.trim()+'\n':'')+'\n(Enviado desde la app · actualiza el plan, por favor)';
+  let ok=false;try{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,txt.length);ok=document.execCommand('copy');ta.remove();}catch(e){}
+  if(!ok&&navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(txt);ok=true;}catch(e){}}
+  data.planSent=t;queueSave();btn.textContent=ok?'✓ Copiado: pega en el chat y envía':'No se pudo copiar: usa Más → Exportar';
+  const w=window.open(CLAUDE_CHAT,'_blank');if(!w)location.href=CLAUDE_CHAT;}
 let medTab='medidas';try{const x=localStorage.getItem('mi-entreno-medtab');if(x==='nivel'||x==='medidas')medTab=x;}catch(e){}
 function renderMedNiv(){if(view==='nivel'){medTab='nivel';view='medidas';}
   if(medTab==='nivel')renderNivel();else renderMedidas();
