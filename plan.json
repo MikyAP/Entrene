@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T12:22:00+01:00",
+  "updated": "2026-12-21T12:24:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -8,13 +8,7 @@
           "s": "A",
           "lvl": "r",
           "txt": "A · Torso 1",
-          "sub": "Por la tarde · objetivos en cada ejercicio · no te saltes el crunch inverso",
-          "extra": [
-            "hammercurl"
-          ],
-          "skip": {
-            "shrug": "PRUEBA · solo para ver cómo sale; si te apetece, hazlo igual"
-          }
+          "sub": "Por la tarde · objetivos en cada ejercicio · no te saltes el crunch inverso"
         },
         {
           "t": "casa",
@@ -29,19 +23,9 @@
             "neckext",
             "necklat"
           ]
-        },
-        {
-          "t": "casa",
-          "lvl": "y",
-          "txt": "PRUEBA · bloque extra de casa",
-          "sub": "Para ver cómo se suma al 📅 Hoy de Casa (deslizamientos y libro abierto)",
-          "ids": [
-            "mobwall",
-            "mobthor"
-          ]
         }
       ],
-      "note": "PRUEBA: hoy hay cosas marcadas como PRUEBA para ver cómo se ven; las quito luego. Mañana te mides a las 17:00: hoy nada de pádel ni cardio fuerte después de la A."
+      "note": "Mañana te mides a las 17:00: hoy nada de pádel ni cardio fuerte después de la A."
     },
     "2026-12-22": {
       "items": [
@@ -67,19 +51,7 @@
           "s": "B",
           "lvl": "r",
           "txt": "B · Pierna 1",
-          "sub": "Después de medirte, si puedes",
-          "extra": [
-            "reardelt"
-          ],
-          "skip": {
-            "calf": "PRUEBA · para ver el apartado «Hoy no»"
-          }
-        },
-        {
-          "t": "pool",
-          "lvl": "g",
-          "txt": "PRUEBA · piscina suave",
-          "sub": "Solo para ver cómo sale un día de piscina"
+          "sub": "Después de medirte, si puedes"
         }
       ]
     }
@@ -110,8 +82,6 @@
     "gripR": "38 kg × 15 · 3 series (vuelta suave)",
     "gripL": "38 kg × 15 · 3 series (vuelta suave)",
     "fingerextR": "2 × 20",
-    "fingerextL": "2 × 20",
-    "hammercurl": "PRUEBA · objetivo de ejemplo: 10 kg × 12",
-    "mobwall": "PRUEBA · 2 × 10 lentos"
+    "fingerextL": "2 × 20"
   }
 }
