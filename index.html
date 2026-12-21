@@ -95,6 +95,12 @@
   .pit.done .pchk{background:var(--work);border-color:var(--work);color:#fff} .pit.done .ptx b{text-decoration:line-through;opacity:.65}
   .pnote{font-size:12.5px;color:var(--text);background:color-mix(in srgb,var(--work) 12%,transparent);border-radius:10px;padding:8px 10px;margin:2px 0 4px}
   .pnext{opacity:.8}
+  .opt-head.plan-x{border-color:var(--work)}
+  .skipwhy{font-size:12.5px;color:var(--muted);margin:10px 2px 4px}
+  .ex.skipped{opacity:.55}
+  .pit .ptx .pprog{color:var(--work);font-weight:600}
+  .pit.prog .pchk{border-color:var(--work);color:var(--work)}
+  .finish.casa{margin-top:10px}
   .pq{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .pq div{background:var(--panel2);border-radius:10px;padding:7px 9px;font-size:12.5px;display:flex;justify-content:space-between;gap:6px}
   .pq div b{font-variant-numeric:tabular-nums} .pq div.ok b{color:var(--work)}
@@ -1231,7 +1237,7 @@ let view='entreno',current='A',calMonth=new Date(),activeDate=todayKey(),selDay=
 const navEl=document.getElementById('nav'),viewEl=document.getElementById('view');
 function renderNav(){navEl.innerHTML='';let bn=document.getElementById('bnav');
   if(!bn){bn=document.createElement('nav');bn.id='bnav';bn.setAttribute('aria-label','Navegación');document.body.appendChild(bn);}
-  const items=[['entreno','Entreno','dumbbell'],['calendario','Calendario','calendar'],['resumen','Resumen','chart-column'],['plan','Plan','list-checks'],['medidas','Medidas','ruler'],['mas','Más','ellipsis']];
+  const items=[['entreno','Entreno','dumbbell'],['plan','Plan','list-checks'],['calendario','Calendario','calendar'],['resumen','Resumen','chart-column'],['medidas','Medidas','ruler'],['mas','Más','ellipsis']];
   bn.innerHTML=items.map(([k,l,i])=>`<button data-v="${k}" class="${view===k||(k==='mas'&&view==='post')||(k==='medidas'&&view==='nivel')?'on':''}">${ICO_(i)}<span>${l}</span>${k==='plan'&&planPending()?'<i class="pdotn"></i>':''}</button>`).join('');
   bn.querySelectorAll('button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();window.scrollTo(0,0);});}
 function render(){renderNav();if(view==='mas')renderMas();else if(view==='entreno')renderEntreno();else if(view==='calendario')renderCalendar();else if(view==='resumen')renderResumen();else if(view==='medidas'||view==='nivel')renderMedNiv();else if(view==='plan')renderPlan();else renderPost();updateRestBar();updMini();}
@@ -1298,7 +1304,7 @@ window.ICONS={"trophy": "<svg class=\"lucide lucide-trophy\" xmlns=\"http://www.
 const ICO_=n=>(window.ICONS&&ICONS[n])||'';
 function heroRing(cnt,tot){const size=88,r=size/2-6,c=2*Math.PI*r,p=tot?Math.min(1,cnt/tot):0;
   return `<svg class="hring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="44" cy="44" r="${r}" fill="none" stroke="var(--panel2)" stroke-width="8"/><circle cx="44" cy="44" r="${r}" fill="none" stroke="var(--work)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 44 44)"/><text x="50%" y="48%" text-anchor="middle" fill="var(--text)" font-size="22" font-weight="800">${cnt}/${tot}</text><text x="50%" y="66%" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="600">ejercicios</text></svg>`;}
-function heroCounts(){const S=SESSIONS[current];if(!PLAN.includes(current))return null;const main=S.items.filter(it=>!it.opt&&!isHidden(current,it.id));return[main.filter(it=>filled(recOf(activeDate,current,it.id))).length,main.length];}
+function heroCounts(){const S=SESSIONS[current];if(!PLAN.includes(current))return null;const SK=planSkip(activeDate,current);const main=S.items.filter(it=>!it.opt&&!isHidden(current,it.id)&&!SK[it.id]);return[main.filter(it=>filled(recOf(activeDate,current,it.id))).length,main.length];}
 function heroHTML(){const S=SESSIONS[current];const t=todayKey(),isT=activeDate===t;const st=planStatus();const toca=st.next;
   const n=PLAN.includes(current)?(sessNumber(activeDate,current)||st.done+1):null;
   const d=new Date(activeDate+'T12:00');const dl=cap(d.toLocaleDateString('es-ES',{weekday:'short'}).replace('.',''))+' '+d.getDate()+' '+d.toLocaleDateString('es-ES',{month:'short'}).replace('.','');
@@ -1339,24 +1345,32 @@ function loadPlan(force){return fetch('plan.json?t='+Date.now(),{cache:'no-store
   if(view==='plan'||view==='entreno'||force)render();else renderNav();}).catch(()=>{if(force&&view==='plan')render();});}
 function planCasaBlk(dt){const d=PLANDATA&&PLANDATA.days&&PLANDATA.days[dt];if(!d||!d.items)return null;const ids=[];d.items.forEach(it=>{if(it.t==='casa'&&it.ids)it.ids.forEach(x=>{if(!ids.includes(x))ids.push(x);});});
   return ids.length?{hoy:1,ic:'📅',s:dt===todayKey()?'Hoy':'Plan',t:'📅 Casa del plan · '+(dt===todayKey()?'hoy':dt.slice(8)+'/'+dt.slice(5,7)),h:'Lo que te toca en casa según el plan, mezclado de los distintos bloques. Apúntalo aquí y se marca solo en la pestaña Plan.',ids}:null;}
+function planGymItem(dt,sid){const d=PLANDATA&&PLANDATA.days&&PLANDATA.days[dt];return d&&d.items?d.items.find(it=>it.t==='gym'&&it.s===sid):null;}
+function planSkip(dt,sid){const g=planGymItem(dt,sid);return (g&&g.skip)||{};}
+function planExtras(dt,sid){const S=SESSIONS[sid];if(!S||!S.items)return[];const own=new Set(S.items.map(x=>x.id));const g=planGymItem(dt,sid);const out=[];
+  ((g&&g.extra)||[]).forEach(id=>{if(!own.has(id)&&EX[id]&&!out.includes(id))out.push(id);});
+  Object.entries((data.days[dt]||{})[sid]||{}).forEach(([id,r])=>{if(!own.has(id)&&EX[id]&&filled(r)&&!out.includes(id))out.push(id);});
+  return out;}
 function planGoal(id){return PLANDATA&&PLANDATA.goals&&PLANDATA.goals[id]||'';}
 const PLAN_START='2026-12-21';
 function casaWeek(dt){const w=Math.floor(daysBetween(PLAN_START,dt)/7);return ((w%2)+2)%2===0?'madre':'padre';}
 function weekMon(dt){const d=new Date(dt+'T12:00');const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return dkey(d);}
 function anyFilled(dt,sid,ids){const S=(data.days[dt]||{})[sid];if(!S)return false;return Object.entries(S).some(([id,r])=>(!ids||ids.includes(id))&&filled(r));}
-function planItemDone(dt,it,i){const man=((data.planChk||{})[dt]||{})[i];if(man)return true;
-  if(it.t==='gym'&&it.s)return anyFilled(dt,it.s);
-  if(it.t==='casa'&&it.ids&&it.ids.length)return anyFilled(dt,'GRIP',it.ids);
-  if(it.t==='casa'&&it.b!=null&&GRIP_BLK[it.b])return anyFilled(dt,'GRIP',GRIP_BLK[it.b].ids);
-  if(it.t==='pool'){const p=(data.days[dt]||{}).POOL;return !!(p&&p.largos);}
-  return false;}
+function planItemState(dt,it,i){const man=((data.planChk||{})[dt]||{})[i];if(man)return 'man';
+  const fin=(data.days[dt]||{}).fin||{};
+  if(it.t==='gym'&&it.s){if(sessionDone(dt,it.s))return 'done';return anyFilled(dt,it.s)?'prog':'none';}
+  if(it.t==='casa'){const ids=it.ids&&it.ids.length?it.ids:(it.b!=null&&GRIP_BLK[it.b]?GRIP_BLK[it.b].ids:null);if(fin.CASA)return 'done';return ids&&anyFilled(dt,'GRIP',ids)?'prog':'none';}
+  if(it.t==='pool'){const p=(data.days[dt]||{}).POOL;return p&&p.largos?'done':'none';}
+  return 'none';}
+function planItemDone(dt,it,i){const st=planItemState(dt,it,i);return st==='done'||st==='man';}
 function planPending(){const t=todayKey();const d=PLANDATA&&PLANDATA.days&&PLANDATA.days[t];return !!(d&&d.items&&d.items.some((it,i)=>!planItemDone(t,it,i)));}
 const PL_COL={r:'🔴',y:'🟡',g:'🟢'};
 function planDayHTML(dt,label,next){const d=PLANDATA&&PLANDATA.days&&PLANDATA.days[dt];
   let h=`<div class="${next?'pnext':''}"><div class="pday">${label}</div>`;
   if(!d||!d.items||!d.items.length)return h+`<div class="pempty">Sin plan todavía para este día.</div></div>`;
-  d.items.forEach((it,i)=>{const done=!next&&planItemDone(dt,it,i);
-    h+=`<div class="pit${done?' done':''}"><button class="ptx" data-pgo="${dt}|${i}"><b>${PL_COL[it.lvl]||''} ${esc(it.txt||'')}</b>${it.sub?`<span>${esc(it.sub)}</span>`:''}</button>${next?'':`<button class="pchk" data-pchk="${dt}|${i}" aria-label="Marcar hecho">${done?'✓':''}</button>`}</div>`;});
+  d.items.forEach((it,i)=>{const st=next?'none':planItemState(dt,it,i);const done=st==='done'||st==='man';
+    const xs=it.t==='gym'?[(it.extra||[]).length?'➕ '+it.extra.map(x=>EX[x]?EX[x].name:x).join(', '):'',Object.keys(it.skip||{}).length?'⏸ sin '+Object.keys(it.skip).map(x=>EX[x]?EX[x].name:x).join(', '):''].filter(Boolean).join(' · '):'';
+    h+=`<div class="pit${done?' done':''}${st==='prog'?' prog':''}"><button class="ptx" data-pgo="${dt}|${i}"><b>${PL_COL[it.lvl]||''} ${esc(it.txt||'')}</b>${it.sub?`<span>${esc(it.sub)}</span>`:''}${xs?`<span>${esc(xs)}</span>`:''}${st==='prog'?`<span class="pprog">◐ En curso · ${it.t==='gym'?'pulsa Finalizar sesión al acabar':'pulsa Finalizar casa al acabar'}</span>`:''}</button>${next?'':`<button class="pchk" data-pchk="${dt}|${i}" aria-label="Marcar hecho">${done?'✓':st==='prog'?'◐':''}</button>`}</div>`;});
   if(d.note)h+=`<div class="pnote">💬 ${esc(d.note)}</div>`;
   return h+'</div>';}
 function weekQuotas(dt){const mon=weekMon(dt);const days=[];for(let k=0;k<7;k++){const d=new Date(mon+'T12:00');d.setDate(d.getDate()+k);days.push(dkey(d));}
@@ -1392,10 +1406,14 @@ function renderPlan(){const t=todayKey();const tm=new Date(t+'T12:00');tm.setDat
     activeDate=dt;view='entreno';render();window.scrollTo(0,0);});
   const r=viewEl.querySelector('[data-preload]');if(r)r.onclick=()=>{r.textContent='Cargando…';loadPlan(true);};
   const ps=viewEl.querySelector('[data-psend]');if(ps)ps.onclick=()=>sendToClaude(ps);}
+function planReport(from,to){if(!PLANDATA||!PLANDATA.days)return '';const ds=Object.keys(PLANDATA.days).filter(d=>d>=from&&d<=to).sort();if(!ds.length)return '';
+  const W={done:'✓',man:'✓',prog:'◐',none:'✗'};
+  return '\nPLAN\n'+ds.map(d=>{const dd=new Date(d+'T12:00');const lab=cap(dd.toLocaleDateString('es-ES',{weekday:'short'}).replace('.',''))+' '+dd.getDate();
+    return lab+': '+(PLANDATA.days[d].items||[]).map((it,i)=>{const st=planItemState(d,it,i);return W[st]+' '+it.txt+(st==='man'?' (marcado a mano)':st==='prog'?' (sin finalizar)':'');}).join(' · ');}).join('\n')+'\n';}
 const CLAUDE_CHAT='https://claude.ai/code/session_01EnDQDvkCxmwYHSWuk3Lmpc';
 function sendToClaude(btn){const t=todayKey();let from=data.planSent;if(!from){const d=new Date(t+'T12:00');d.setDate(d.getDate()-3);from=dkey(d);}
   const note=(document.getElementById('psNote')||{}).value||'';
-  const txt=buildReport(from)+(note.trim()?'\nNOTA PARA CLAUDE: '+note.trim()+'\n':'')+'\n(Enviado desde la app · actualiza el plan, por favor)';
+  const txt=buildReport(from)+planReport(from,t)+(note.trim()?'\nNOTA PARA CLAUDE: '+note.trim()+'\n':'')+'\n(Enviado desde la app · actualiza el plan, por favor)';
   let ok=false;try{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,txt.length);ok=document.execCommand('copy');ta.remove();}catch(e){}
   if(!ok&&navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(txt);ok=true;}catch(e){}}
   data.planSent=t;queueSave();btn.textContent=ok?'✓ Copiado: pega en el chat y envía':'No se pudo copiar: usa Más → Exportar';
@@ -1444,13 +1462,18 @@ function renderEntreno(){
     const its=all.filter(it=>B.ids.includes(it.id));const cnt=its.filter(it=>filled(recOf(activeDate,current,it.id))).length;
     h+=`<div class="absblk">${B.t}<span>${B.h}</span></div><div class="meta"><div class="sub">${its.length} ejercicios</div><div class="prog" id="prog"><b>${cnt}</b>/${its.length} registrados</div></div>`;
     (B.hoy?B.ids.map(id=>its.find(it=>it.id===id)).filter(Boolean):its).forEach(it=>{h+=exHTML(it);});
+    if(B.hoy){const fc=!!(((data.days[activeDate]||{}).fin||{}).CASA);h+=fc?`<button class="finish done casa" data-fincasa="0">✓ Casa de hoy finalizada</button><div class="finish-sub"><button data-fincasa="0">Deshacer finalizar</button></div>`:`<button class="finish casa" data-fincasa="1">✓ Finalizar casa de hoy</button><div class="finish-sub">Marca la casa como hecha en la pestaña Plan.</div>`;}
     const rest=all.filter(it=>!GRIP_BLK.some(b=>b.ids.includes(it.id)));rest.forEach(it=>{h+=exHTML(it);});
     h+=noteHTML()+`<div class="save-note">Editas el día de arriba. <b>Se guarda solo.</b></div>`;viewEl.innerHTML=h;bindEntreno();return;}
   let cnt=0;all.forEach(it=>{if(filled(recOf(activeDate,current,it.id)))cnt++;});
   h+=`<div class="meta"><div class="sub">${all.length} ejercicios</div><div class="prog" id="prog"><b>${cnt}</b>/${all.length} registrados</div></div>`;
   if(pre.length){h+=`<div class="opt-head"><b>Antes de empezar.</b> ${current==='D'?'Calentamiento de hombros: 2 series, una pasiva y una activa.':'Activación del hombro en polea, 2-3 minutos.'} Cuenta como un ejercicio más de la sesión. Si al llegar hay una máquina libre que te interesa, aprovéchala y haz esto en cuanto puedas (nunca al final).</div>`;pre.forEach(it=>{h+=exHTML(it);});}
   if(S.grip){const used=new Set();GRIP_BLK.forEach(b=>{const its=main.filter(it=>b.ids.includes(it.id));if(!its.length)return;its.forEach(it=>used.add(it.id));h+=`<div class="absblk">${b.t}<span>${b.h}</span></div>`;its.forEach(it=>{h+=exHTML(it);});});main.filter(it=>!used.has(it.id)).forEach(it=>{h+=exHTML(it);});}
-  else main.forEach(it=>{h+=exHTML(it);});
+  else{const SK=planSkip(activeDate,current);main.filter(it=>!SK[it.id]).forEach(it=>{h+=exHTML(it);});
+    const XT=planExtras(activeDate,current);
+    if(XT.length){h+=`<div class="opt-head plan-x"><b>➕ Añadido${planGymItem(activeDate,current)&&(planGymItem(activeDate,current).extra||[]).length?' por el plan':''}.</b> Ejercicios de otras sesiones para hoy. Se guardan en este día y cuentan en tus récords y series como siempre.</div>`;XT.forEach(id=>{h+=exHTML(EX[id]);});}
+    const SKI=main.filter(it=>SK[it.id]);
+    if(SKI.length){h+=`<div class="opt-head plan-skip"><b>⏸ Hoy no (plan).</b> Siguen aquí por si decides hacerlos.</div>`;SKI.forEach(it=>{h+=`<div class="skipwhy">⏸ <b>${esc(it.name)}</b>: ${esc(SK[it.id])}</div>`+exHTML(it).replace('<div class="ex','<div class="ex skipped');});}}
   if(optLeg.length){h+=`<div class="opt-head"><b>Opcionales de pierna.</b> ${optLeg.length>1?'Tibial y lumbar':'Tibial'}: cortos y de poco cansancio, para completar la pierna. Hazlos si tienes tiempo; no cuentan en el progreso de la sesión.</div>`;optLeg.forEach(it=>{h+=exHTML(it);});}
   if(opt.length){
     const arms=armStall();
@@ -1538,6 +1561,7 @@ function bindEntreno(){
   const th=viewEl.querySelector('[data-today]');if(th)th.onclick=()=>{activeDate=todayKey();renderEntreno();};
   viewEl.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{current=t.dataset.sess;renderEntreno();updateRestBar();});
   viewEl.querySelectorAll('[data-gblk]').forEach(b=>b.onclick=()=>{data.gripBlk=b.dataset.gblk==='hoy'?'hoy':+b.dataset.gblk;queueSave();renderEntreno();});
+  viewEl.querySelectorAll('[data-fincasa]').forEach(b=>b.onclick=()=>{flush();setDone(activeDate,'CASA',b.dataset.fincasa==='1');renderEntreno();});
   viewEl.querySelectorAll('[data-absloc]').forEach(b=>b.onclick=()=>{data.absLoc=b.dataset.absloc;queueSave();renderEntreno();});
   viewEl.querySelectorAll('.sstats input').forEach(inp=>inp.addEventListener('input',()=>setMeta(activeDate,current,inp.dataset.meta,inp.value)));
   viewEl.querySelectorAll('[data-cf]').forEach(inp=>inp.addEventListener('input',()=>{const d=data.days[activeDate]=data.days[activeDate]||{};const c=d[current]=d[current]||{};
