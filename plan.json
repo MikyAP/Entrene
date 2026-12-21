@@ -1,0 +1,87 @@
+{
+  "updated": "2026-12-21T11:30:00+01:00",
+  "days": {
+    "2026-12-21": {
+      "items": [
+        {
+          "t": "gym",
+          "s": "A",
+          "lvl": "r",
+          "txt": "A · Torso 1",
+          "sub": "Por la tarde · objetivos en cada ejercicio · no te saltes el crunch inverso"
+        },
+        {
+          "t": "casa",
+          "lvl": "g",
+          "txt": "Casa · agarre y cuello",
+          "sub": "Gripper 38 kg 3 × 15 (vuelta suave) · extensor 2 × 20 · cuello 2 × 15",
+          "ids": [
+            "gripR",
+            "gripL",
+            "fingerextR",
+            "fingerextL",
+            "neckext",
+            "necklat"
+          ]
+        }
+      ],
+      "note": "Mañana te mides a las 17:00: hoy nada de pádel ni cardio fuerte después de la A."
+    },
+    "2026-12-22": {
+      "items": [
+        {
+          "t": "casa",
+          "lvl": "g",
+          "txt": "Movilidad 15 min",
+          "sub": "Por la mañana · tobillo, cadera y sentadilla profunda (ayuda a bajar en la sentadilla)",
+          "ids": [
+            "mobankle",
+            "mobhip",
+            "mobsquat"
+          ]
+        },
+        {
+          "t": "evento",
+          "lvl": "g",
+          "txt": "Antropometría 17:00",
+          "sub": "Nada de entrenar antes · pregunta a Carlos lo pendiente"
+        },
+        {
+          "t": "gym",
+          "s": "B",
+          "lvl": "r",
+          "txt": "B · Pierna 1",
+          "sub": "Después de medirte, si puedes"
+        }
+      ]
+    }
+  },
+  "goals": {
+    "chestpress": "49,6 kg × 10 · 4 series",
+    "seatedrow": "45 kg × 12 · 3 series (si salen todas, la próxima 47,3)",
+    "pulldown": "38,5 kg × 12 · 3 series, descanso completo",
+    "barbellcurl": "Barra Z o mancuernas · 3 × 10-12 · 2 min de descanso",
+    "pushdownaj": "20,3 kg · 3 × 12-15",
+    "smithincline": "25 kg · 3 × 10",
+    "serratuspunch": "16 kg × 15 · despacio, 1 s arriba",
+    "latraise": "6 kg × 15-20 · ángulo nuevo (20-30° por delante)",
+    "reardelt": "3-4 kg · 2 × 15-20 (estreno)",
+    "shrug": "24 kg × 15-20",
+    "benchrevcrunch": "2 × 15 · ¡que no se quede sin hacer!",
+    "smithsquat": "27,5 kg × 10 · pies adelantados, bajar a paralelo",
+    "rdl": "56,5 kg × 10 · 3 series",
+    "legext": "41 kg · 3 × 15",
+    "legcurl": "32 kg · si la 3.ª no llega a 10, hazla con 29,3",
+    "adductor": "68 kg × 15",
+    "abductor": "63 kg × 15",
+    "calf": "40 kg · 2 × 15 dejando 3 (vuelta suave)",
+    "seatedcalf": "45-50 kg · 2 × 15 (vuelta suave)",
+    "wristcurl": "11,5 kg × 20",
+    "reversecurl": "9-11,5 kg × 15",
+    "woodchop": "13,5 kg × 12 / lado",
+    "gripR": "38 kg × 15 · 3 series (vuelta suave)",
+    "gripL": "38 kg × 15 · 3 series (vuelta suave)",
+    "fingerextR": "2 × 20",
+    "fingerextL": "2 × 20"
+  }
+}
