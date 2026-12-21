@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T21:50:00+01:00",
+  "updated": "2026-12-21T21:55:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -45,9 +45,20 @@
           "lvl": "g",
           "txt": "Antropometría 17:00",
           "sub": "Nada de entrenar antes · luego disfruta del plan"
+        },
+        {
+          "t": "casa",
+          "lvl": "y",
+          "txt": "Brazos en casa",
+          "sub": "Por la noche, después de medirte · 10 min · 5 kg · 2 × 20-30 por brazo dejando 3 en reserva · es el de esta semana",
+          "ids": [
+            "crosshammer",
+            "conccurl",
+            "ohtri1"
+          ]
         }
       ],
-      "note": "Día verde: hoy no hay gimnasio, la B pasa a mañana. Pregúntale a Carlos: la bajada de peso de noviembre, si vas bien de proteína, electrolitos los días de pádel y la analítica (vitamina D 25-OH, ferritina, B12)."
+      "note": "Hoy no hay gimnasio (la B pasa a mañana): movilidad por la mañana y brazos suaves por la noche. Pregúntale a Carlos: la bajada de peso de noviembre, si vas bien de proteína, electrolitos los días de pádel y la analítica (vitamina D 25-OH, ferritina, B12)."
     },
     "2026-12-23": {
       "items": [
