@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T12:26:00+01:00",
+  "updated": "2026-12-21T21:50:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -33,7 +33,7 @@
           "t": "casa",
           "lvl": "g",
           "txt": "Movilidad 15 min",
-          "sub": "Por la mañana · tobillo, cadera y sentadilla profunda (ayuda a bajar en la sentadilla) · ya con imágenes",
+          "sub": "Por la mañana · tobillo, cadera 90/90 y sentadilla profunda",
           "ids": [
             "mobankle",
             "mobhip",
@@ -44,31 +44,48 @@
           "t": "evento",
           "lvl": "g",
           "txt": "Antropometría 17:00",
-          "sub": "Nada de entrenar antes · pregunta a Carlos lo pendiente"
-        },
+          "sub": "Nada de entrenar antes · luego disfruta del plan"
+        }
+      ],
+      "note": "Día verde: hoy no hay gimnasio, la B pasa a mañana. Pregúntale a Carlos: la bajada de peso de noviembre, si vas bien de proteína, electrolitos los días de pádel y la analítica (vitamina D 25-OH, ferritina, B12)."
+    },
+    "2026-12-23": {
+      "items": [
         {
           "t": "gym",
           "s": "B",
           "lvl": "r",
           "txt": "B · Pierna 1",
-          "sub": "Después de medirte, si puedes · el curl invertido ya va con barra Z"
+          "sub": "Rumano 56,5 · gemelos suaves · curl invertido ya con barra Z"
+        },
+        {
+          "t": "casa",
+          "lvl": "g",
+          "txt": "Cuello + hombro",
+          "sub": "Por la noche, 10 min · cuello 2 × 15 · libro abierto y deslizamientos en pared",
+          "ids": [
+            "neckext",
+            "necklat",
+            "mobthor",
+            "mobwall"
+          ]
         }
       ],
-      "note": "La muñeca en casa (curl + extensión con mancuerna) cae esta semana el jueves o el viernes, lejos de la B. Te lo marco ese día."
+      "note": "Mañana jueves tocaría la C, así que hoy en casa nada de gripper, torre ni brazos."
     }
   },
   "goals": {
-    "chestpress": "49,6 kg × 10 · 4 series",
-    "seatedrow": "45 kg × 12 · 3 series (si salen todas, la próxima 47,3)",
-    "pulldown": "38,5 kg × 12 · 3 series, descanso completo",
-    "barbellcurl": "Barra Z o mancuernas · 3 × 10-12 · 2 min de descanso",
-    "pushdownaj": "20,3 kg · 3 × 12-15",
-    "smithincline": "25 kg · 3 × 10",
-    "serratuspunch": "16 kg × 15 · despacio, 1 s arriba",
-    "latraise": "6 kg × 15-20 · ángulo nuevo (20-30° por delante)",
-    "reardelt": "3-4 kg · 2 × 15-20 (estreno)",
-    "shrug": "24 kg × 15-20",
-    "benchrevcrunch": "2 × 15 · ¡que no se quede sin hacer!",
+    "chestpress": "52 kg × 8-10 · 4 series (si salen las 4 a 10, se queda ahí)",
+    "seatedrow": "47,3 kg × 10-12 · 3 series",
+    "pulldown": "40,8 kg · 3 × 10 · justo después del remo, no al final",
+    "barbellcurl": "Barra Z 16,5-17,5 kg × 10-12 · 3 series · 2 min (14 se quedó corto)",
+    "pushdownaj": "20,3 kg · hasta hacer 3 × 12, luego sube",
+    "smithincline": "25 kg · 3 × 12 → la siguiente 27,5",
+    "serratuspunch": "16 kg × 15 → 18 cuando salgan con RIR 3",
+    "latraise": "7 kg × 15 · ángulo nuevo",
+    "reardelt": "5 kg × 15-20",
+    "shrug": "28-30 kg × 15 (24 iba con RIR 5)",
+    "benchrevcrunch": "2 × 15 ✓ · si sobran, 2 × 20",
     "smithsquat": "27,5 kg × 10 · pies adelantados, bajar a paralelo",
     "rdl": "56,5 kg × 10 · 3 series",
     "legext": "41 kg · 3 × 15",
