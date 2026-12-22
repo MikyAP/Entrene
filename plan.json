@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T13:05:00+01:00",
+  "updated": "2026-12-22T14:05:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -121,6 +121,8 @@
     "neckext": "2 × 15 · suave",
     "necklat": "2 × 15 por lado · suave",
     "mobthor": "2 × 8 por lado · sigue la mano con la mirada",
-    "mobwall": "2 × 10 lentos · sin despegar codos ni manos de la pared"
+    "mobwall": "2 × 10 lentos · sin despegar codos ni manos de la pared",
+    "wristcurldb": "5 kg · 2 × 15-20 por mano dejando 3 · si pasas de 20, baja en 3 s",
+    "wristextdb": "5 kg · 2 × 15-20 por mano dejando 3 · si no llegas a 15, cógela más cerca de la cabeza"
   }
 }
