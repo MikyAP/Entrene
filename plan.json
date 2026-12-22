@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21T21:55:00+01:00",
+  "updated": "2026-12-22T13:05:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -111,6 +111,16 @@
     "gripR": "38 kg × 15 · 3 series (vuelta suave)",
     "gripL": "38 kg × 15 · 3 series (vuelta suave)",
     "fingerextR": "2 × 20",
-    "fingerextL": "2 × 20"
+    "fingerextL": "2 × 20",
+    "crosshammer": "Casa de tu madre (5 kg) · 2 × 20-30 por brazo dejando 3 · no hay más peso: si pasas de 30, baja en 3 s",
+    "conccurl": "5 kg · 2 × 20-30 por brazo dejando 3 · aprieta 1 s arriba; si pasas de 30, baja en 3 s",
+    "ohtri1": "5 kg · 2 × 20-30 por brazo dejando 3 · baja lento (3 s) y estira bien abajo",
+    "mobankle": "2 × 10 por pierna · aguanta 2 s con la rodilla en la pared, sin levantar el talón",
+    "mobhip": "2 × 6 cambios por lado · lento y con la espalda recta",
+    "mobsquat": "2 × 30-45 s abajo · talones en el suelo",
+    "neckext": "2 × 15 · suave",
+    "necklat": "2 × 15 por lado · suave",
+    "mobthor": "2 × 8 por lado · sigue la mano con la mirada",
+    "mobwall": "2 × 10 lentos · sin despegar codos ni manos de la pared"
   }
 }
