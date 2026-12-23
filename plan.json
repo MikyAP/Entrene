@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T17:35:00+01:00",
+  "updated": "2026-12-23T09:30:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -67,22 +67,34 @@
           "s": "B",
           "lvl": "r",
           "txt": "B · Pierna 1",
-          "sub": "Rumano 56,5 · gemelos suaves · curl invertido ya con barra Z"
+          "sub": "Crunch inverso y leñador a mitad de sesión, no al final · prueba de RIR en la última de cuádriceps · gemelos suaves"
         },
         {
           "t": "casa",
           "lvl": "g",
-          "txt": "Cuello + hombro",
-          "sub": "Por la noche, 10 min · cuello 2 × 15 · libro abierto y deslizamientos en pared",
+          "txt": "Casa · 10 min",
+          "sub": "Antes de la B: tobillo y sentadilla profunda (5 min) · por la noche: cuello 2 × 15",
           "ids": [
+            "mobankle",
+            "mobsquat",
             "neckext",
-            "necklat",
-            "mobthor",
-            "mobwall"
+            "necklat"
           ]
         }
       ],
-      "note": "Mañana jueves tocaría la C, así que hoy en casa nada de gripper, torre ni brazos."
+      "note": "Lo del lunes y el martes no hace falta recuperarlo hoy: está repartido en los próximos días. Hoy nada de gripper ni brazos en casa, que mañana puede tocar la C."
+    },
+    "2026-12-24": {
+      "items": [
+        {
+          "t": "gym",
+          "s": "C",
+          "lvl": "r",
+          "txt": "C · Torso 2",
+          "sub": "Por la mañana: el 24 el polideportivo abre de 7:00 a 15:00"
+        }
+      ],
+      "note": "Si no puedes ir por la mañana, avísame: la C pasa al sábado y el jueves hacemos brazos y gripper en casa. El viernes 25 está cerrado: tocará algo en casa."
     }
   },
   "goals": {
@@ -93,21 +105,21 @@
     "pushdownaj": "20,3 kg · hasta hacer 3 × 12, luego sube",
     "smithincline": "25 kg · 3 × 12 → la siguiente 27,5",
     "serratuspunch": "16 kg × 15 → 18 cuando salgan con RIR 3",
-    "latraise": "7 kg × 15 · ángulo nuevo",
+    "latraise": "7 kg × 15 · ángulo nuevo · última serie hasta RIR 0-1",
     "reardelt": "5 kg × 15-20",
     "shrug": "28-30 kg × 15 (24 iba con RIR 5)",
-    "benchrevcrunch": "2 × 15 ✓ · si sobran, 2 × 20",
-    "smithsquat": "27,5 kg × 10 · pies adelantados, bajar a paralelo",
-    "rdl": "56,5 kg × 10 · 3 series",
-    "legext": "41 kg · 3 × 15",
-    "legcurl": "32 kg · si la 3.ª no llega a 10, hazla con 29,3",
-    "adductor": "68 kg × 15",
-    "abductor": "63 kg × 15",
+    "benchrevcrunch": "15 reps por serie (3 en la B, 2 en la A) · a mitad de sesión",
+    "smithsquat": "27,5 kg × 10 · RIR 2 · pies adelantados, bajar a paralelo",
+    "rdl": "56,5 kg × 10 · 3 series · RIR 2",
+    "legext": "41 kg · 3 × 15 · PRUEBA en la 3.ª: di cuántas crees que harás y sigue hasta que no salga otra limpia. Apunta RIR 0",
+    "legcurl": "32 kg · la 1.ª a RIR 2, descansa 2-3 min · si la 3.ª no llega a 10, hazla con 29,3",
+    "adductor": "68 kg × 15 · última serie hasta RIR 0-1",
+    "abductor": "63 kg × 15 · última serie hasta RIR 0-1",
     "calf": "40 kg · 2 × 15 dejando 3 (vuelta suave)",
     "seatedcalf": "45-50 kg · 2 × 15 (vuelta suave)",
     "wristcurl": "11,5 kg × 20 · muñeca cómoda, sin rebotes",
     "reversecurl": "Barra Z · apunta el peso total (barra incluida) · empieza parecido a la recta, ~11,5 kg × 15; si la Z pesa más, lo que te salga a 15 limpias",
-    "woodchop": "13,5 kg × 12 / lado",
+    "woodchop": "13,5 kg × 12 / lado · a mitad de sesión",
     "gripR": "38 kg × 15 · 3 series (vuelta suave)",
     "gripL": "38 kg × 15 · 3 series (vuelta suave)",
     "fingerextR": "2 × 20",
@@ -123,6 +135,11 @@
     "mobthor": "2 × 8 por lado · sigue la mano con la mirada",
     "mobwall": "2 × 10 lentos · sin despegar codos ni manos de la pared",
     "wristcurldb": "5 kg · 2 × 15-20 por mano dejando 3 · si pasas de 20, baja en 3 s",
-    "wristextdb": "5 kg · 2 × 15-20 por mano dejando 3 · si no llegas a 15, cógela más cerca de la cabeza"
+    "wristextdb": "5 kg · 2 × 15-20 por mano dejando 3 · si no llegas a 15, cógela más cerca de la cabeza",
+    "shoulderpress": "34,3 kg × 10 · 4 series · si salen a RIR 2, luego sube",
+    "neutralpulldown": "41 kg aprox. × 8-12 · 3 series (con 38,5 ya hiciste 3 × 12)",
+    "row": "22 kg × 10-12 · 3 series (con 20 ya sale 3 × 12)",
+    "dbfly": "12 kg × 15 · 3 series · codos fijos",
+    "bayescurl": "2,3 kg · 2 × 15-20, bajando en 3 s"
   }
 }
