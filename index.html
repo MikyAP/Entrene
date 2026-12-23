@@ -675,7 +675,7 @@ const IMGBASE='https://exercise-dataset.com/images/flat/';
 /* Ilustraciones propias (no existen en exercise-dataset): van dentro del archivo */
 /* ===== Figuras 3D propias (carpeta mi3d/): id-a (inicio), id-b (final) e id-m (en movimiento) ===== */
 const M3BASE='mi3d/';
-const M3=new Set(['seatedcalf','serratuspunch','woodchop','benchrevcrunch','tibialis','neckflex','neckext','necklat','yraise','peroneal','bayescurl','mobwall','mobthor','mobankle','mobsquat']);
+const M3=new Set(['seatedcalf','serratuspunch','woodchop','benchrevcrunch','tibialis','neckflex','neckext','necklat','yraise','peroneal','bayescurl','mobwall','mobthor','mobankle','mobsquat','gripR','gripL','fingerextR','fingerextL']);
 /* ejercicios sin foto en RepDB: la figura 3D es también su imagen de siempre (miniaturas) */
 const M3ONLY=[...M3].filter(id=>!['mobankle','mobsquat'].includes(id));
 M3ONLY.forEach(id=>{EXIMG[id]=[M3BASE+id+'-a.webp',M3BASE+id+'-b.webp'];});
