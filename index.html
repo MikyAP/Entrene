@@ -1000,7 +1000,7 @@ function imgCfgHTML(){const m=imgMode();
 
 function heatLevel(v){return !v?0:v<2?1:v<4?2:v<6.5?3:4;}
 /* Kilos: mancuernas apuntadas por unidad cuentan ×2 (zancadas y búlgara se apuntan ya en total); prensa suma la máquina; "/ lado" o "/ pierna" cuenta los dos lados */
-const KG_MULT={reardelt:2,yraise:2,serratuspunch:2,shrug:2,incline:2,dbfly:2,hammercurl:2,latraise:2,row:2};
+const KG_MULT={reardelt:2,yraise:2,shrug:2,incline:2,dbfly:2,hammercurl:2,latraise:2,row:2};
 function sidesOf(it){return /\/\s*(lado|pierna|brazo)/.test(it.scheme)?2:1;}
 /* todo lo registrado ese día en la sesión (aunque el ejercicio ya no esté en el plan) + abs del mismo día */
 function cardItems(dt,sid){return dayItems(dt,[sid,'ABS']);}
