@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T10:55:00+01:00",
+  "updated": "2026-12-24T12:55:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -88,41 +88,45 @@
       "items": [
         {
           "t": "casa",
-          "lvl": "g",
-          "txt": "Movilidad 5 min",
-          "sub": "Antes de salir: tobillo y sentadilla profunda, para bajar mejor en la sentadilla",
-          "ids": [
-            "mobankle",
-            "mobsquat"
-          ]
-        },
-        {
-          "t": "gym",
-          "s": "B",
           "lvl": "r",
-          "txt": "B · Pierna 1",
-          "sub": "Cierran a las 15:00: intenta empezar antes de las 12:30 · crunch inverso y leñador a mitad de sesión · prueba de RIR en la última de cuádriceps · gemelos suaves"
+          "txt": "Casa fuerte · pierna, core y agarre",
+          "sub": "35-40 min, antes de cenar · en este orden · descansa 60-90 s · pierna y rueda dejando solo 2 en reserva",
+          "ids": [
+            "mobsquat",
+            "pistol",
+            "wallsit",
+            "abwheel",
+            "hollow",
+            "tibialis",
+            "gripR",
+            "gripL",
+            "fingerextR",
+            "fingerextL"
+          ]
         }
       ],
-      "note": "Si vas justo de tiempo, quita sóleo y curl de muñeca, no los abdominales. Esta noche no hay nada en casa: es Nochebuena."
+      "note": "El gimnasio cierra: hoy pierna y core en casa, mañana torso y brazos. Así la B del sábado te pilla con dos días de margen."
     },
     "2026-12-25": {
       "items": [
         {
           "t": "casa",
-          "lvl": "g",
-          "txt": "Casa · core y movilidad 15 min",
-          "sub": "Gimnasio cerrado · rueda, hollow, cadera 90/90 y cuello · a la hora que te venga bien",
+          "lvl": "r",
+          "txt": "Casa fuerte · torso y brazos",
+          "sub": "35-40 min · en este orden · descansa 60-90 s · 3 series dejando 1-2 en reserva",
           "ids": [
-            "abwheel",
-            "hollow",
-            "mobhip",
+            "mobwall",
+            "slowpushup",
+            "wallhs",
+            "crosshammer",
+            "ohtri1",
+            "conccurl",
             "neckext",
             "necklat"
           ]
         }
       ],
-      "note": "Hoy nada de gripper ni brazos: mañana toca la C y los necesitas frescos. El gripper pasa al domingo, después de la piscina."
+      "note": "Hoy nada de pierna ni abdominales: mañana, si abren, toca la B · Pierna 1. Son los brazos en casa de esta semana."
     }
   },
   "goals": {
@@ -152,9 +156,9 @@
     "gripL": "38 kg × 15 · 3 series (vuelta suave)",
     "fingerextR": "2 × 20",
     "fingerextL": "2 × 20",
-    "crosshammer": "Casa de tu madre (5 kg) · 2 × 20-30 por brazo dejando 3 · no hay más peso: si pasas de 30, baja en 3 s",
-    "conccurl": "5 kg · 2 × 20-30 por brazo dejando 3 · aprieta 1 s arriba; si pasas de 30, baja en 3 s",
-    "ohtri1": "5 kg · 2 × 20-30 por brazo dejando 3 · baja lento (3 s) y estira bien abajo",
+    "crosshammer": "5 kg · 3 × 20-30 por brazo dejando 1-2 · baja en 3 s (ya hiciste 30)",
+    "conccurl": "5 kg · 3 × 20-30 por brazo dejando 1-2 · 1 s arriba y baja en 3 s (ya hiciste 30)",
+    "ohtri1": "5 kg · 3 × 15-20 por brazo dejando 1-2 · baja en 3 s y estira bien abajo (la última vez, 15)",
     "mobankle": "2 × 10 por pierna · aguanta 2 s con la rodilla en la pared, sin levantar el talón",
     "mobhip": "2 × 6 cambios por lado · lento y con la espalda recta",
     "mobsquat": "2 × 30-45 s abajo · talones en el suelo",
@@ -169,7 +173,12 @@
     "row": "22 kg × 10-12 · 3 series (con 20 ya sale 3 × 12)",
     "dbfly": "12 kg × 15 · 3 series · codos fijos",
     "bayescurl": "2,3 kg · 2 × 15-20, bajando en 3 s",
-    "abwheel": "2 × 6-10 · recorrido corto, glúteo y abdomen apretados · para si se te arquea la espalda",
-    "hollow": "2 × 20-30 s · zona lumbar pegada al suelo; si se despega, sube más las piernas"
+    "abwheel": "3 × 8-10 · para si se te arquea la espalda; si salen 10 limpias, llega un poco más lejos",
+    "hollow": "3 × 30 s · zona lumbar pegada al suelo; si se despega, sube más las piernas",
+    "pistol": "3 × 5-8 por pierna · baja en 3 s hasta la silla y ayúdate lo justo con las manos",
+    "wallsit": "3 × 45-60 s · muslos paralelos al suelo · si llegas a 60 fácil, abraza las mancuernas de 5 kg",
+    "tibialis": "2 × 20-25 · aguanta 1 s arriba",
+    "slowpushup": "4 series · baja en 3 s · hasta que te queden 1-2 · si pasas de 12, ponte una mochila con libros",
+    "wallhs": "3 × 20-30 s · de cara a la pared, empujando el suelo · baja caminando antes de ir justo"
   }
 }
