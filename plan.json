@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T12:55:00+01:00",
+  "updated": "2026-12-25T12:55:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -111,22 +111,40 @@
       "items": [
         {
           "t": "casa",
-          "lvl": "r",
-          "txt": "Casa fuerte · torso y brazos",
-          "sub": "35-40 min · en este orden · descansa 60-90 s · 3 series dejando 1-2 en reserva",
+          "lvl": "g",
+          "txt": "Movilidad 5 min",
+          "sub": "Solo si encuentras un hueco: tobillo y sentadilla profunda",
           "ids": [
-            "mobwall",
-            "slowpushup",
-            "wallhs",
-            "crosshammer",
-            "ohtri1",
-            "conccurl",
-            "neckext",
-            "necklat"
+            "mobankle",
+            "mobsquat"
           ]
         }
       ],
-      "note": "Hoy nada de pierna ni abdominales: mañana, si abren, toca la B · Pierna 1. Son los brazos en casa de esta semana."
+      "note": "Hoy es Navidad: con esto vale. Lo fuerte de casa no se recupera, seguimos mañana con la B."
+    },
+    "2026-12-26": {
+      "items": [
+        {
+          "t": "gym",
+          "s": "B",
+          "lvl": "r",
+          "txt": "B · Pierna 1",
+          "sub": "Mira antes el horario del sábado · crunch inverso y leñador a mitad de sesión · prueba de RIR en la última de cuádriceps · gemelos suaves"
+        },
+        {
+          "t": "casa",
+          "lvl": "g",
+          "txt": "Casa · agarre 10 min",
+          "sub": "Por la noche · gripper en el 4.º cuadradito (38 kg) y extensor de dedos",
+          "ids": [
+            "gripR",
+            "gripL",
+            "fingerextR",
+            "fingerextL"
+          ]
+        }
+      ],
+      "note": "Si el gimnasio está cerrado, avísame y te paso a hoy la sesión fuerte de casa de pierna y core. El domingo, piscina."
     }
   },
   "goals": {
