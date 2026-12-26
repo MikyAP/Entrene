@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T12:55:00+01:00",
+  "updated": "2026-12-26T18:30:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -128,14 +128,24 @@
           "t": "gym",
           "s": "B",
           "lvl": "r",
-          "txt": "B · Pierna 1",
-          "sub": "Mira antes el horario del sábado · crunch inverso y leñador a mitad de sesión · prueba de RIR en la última de cuádriceps · gemelos suaves"
+          "txt": "B corta · 45 min",
+          "sub": "Solo 5: sentadilla, rumano, cuádriceps, curl femoral y crunch inverso · mira la hora de cierre",
+          "skip": {
+            "adductor": "Hoy versión corta",
+            "abductor": "Hoy versión corta",
+            "calf": "Hoy versión corta",
+            "seatedcalf": "Hoy versión corta",
+            "wristcurl": "Hoy versión corta",
+            "reversecurl": "Hoy versión corta",
+            "woodchop": "Hoy versión corta",
+            "latraise": "Hoy versión corta"
+          }
         },
         {
           "t": "casa",
           "lvl": "g",
           "txt": "Casa · agarre 10 min",
-          "sub": "Por la noche · gripper en el 4.º cuadradito (38 kg) y extensor de dedos",
+          "sub": "Gripper ya hecho ✓ · si quieres, extensor de dedos 2 × 20",
           "ids": [
             "gripR",
             "gripL",
@@ -144,7 +154,18 @@
           ]
         }
       ],
-      "note": "Si el gimnasio está cerrado, avísame y te paso a hoy la sesión fuerte de casa de pierna y core. El domingo, piscina."
+      "note": "Si hoy no vas, no pasa nada: la B entera pasa al lunes y la C al martes."
+    },
+    "2026-12-27": {
+      "items": [
+        {
+          "t": "pool",
+          "lvl": "g",
+          "txt": "Piscina 25-30 min",
+          "sub": "Suave y seguido, a un ritmo en el que podrías hablar · los domingos suele cerrar a mediodía, ve por la mañana"
+        }
+      ],
+      "note": "Mañana empieza semana normal en casa de tu padre: torre, gomas y mancuernas hasta 12,5 kg."
     }
   },
   "goals": {
