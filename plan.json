@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T18:30:00+01:00",
+  "updated": "2026-12-26T18:58:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -125,27 +125,10 @@
     "2026-12-26": {
       "items": [
         {
-          "t": "gym",
-          "s": "B",
-          "lvl": "r",
-          "txt": "B corta · 45 min",
-          "sub": "Solo 5: sentadilla, rumano, cuádriceps, curl femoral y crunch inverso · mira la hora de cierre",
-          "skip": {
-            "adductor": "Hoy versión corta",
-            "abductor": "Hoy versión corta",
-            "calf": "Hoy versión corta",
-            "seatedcalf": "Hoy versión corta",
-            "wristcurl": "Hoy versión corta",
-            "reversecurl": "Hoy versión corta",
-            "woodchop": "Hoy versión corta",
-            "latraise": "Hoy versión corta"
-          }
-        },
-        {
           "t": "casa",
           "lvl": "g",
           "txt": "Casa · agarre 10 min",
-          "sub": "Gripper ya hecho ✓ · si quieres, extensor de dedos 2 × 20",
+          "sub": "Gripper ya hecho ✓ · si quieres, extensor de dedos 2 × 20 y finaliza",
           "ids": [
             "gripR",
             "gripL",
@@ -154,18 +137,19 @@
           ]
         }
       ],
-      "note": "Si hoy no vas, no pasa nada: la B entera pasa al lunes y la C al martes."
+      "note": "La B pasa a mañana por la mañana. Deja la bolsa preparada esta noche."
     },
     "2026-12-27": {
       "items": [
         {
-          "t": "pool",
-          "lvl": "g",
-          "txt": "Piscina 25-30 min",
-          "sub": "Suave y seguido, a un ritmo en el que podrías hablar · los domingos suele cerrar a mediodía, ve por la mañana"
+          "t": "gym",
+          "s": "B",
+          "lvl": "r",
+          "txt": "B · Pierna 1",
+          "sub": "Por la mañana, entera · crunch inverso y leñador a mitad de sesión · prueba de RIR en la última de cuádriceps · gemelos suaves · al acabar, 15-20 min de bici o elíptica suave en vez de la piscina"
         }
       ],
-      "note": "Mañana empieza semana normal en casa de tu padre: torre, gomas y mancuernas hasta 12,5 kg."
+      "note": "Los domingos suelen cerrar a mediodía: intenta empezar antes de las 11:30. Hoy nada de gripper, que mañana toca la C."
     }
   },
   "goals": {
