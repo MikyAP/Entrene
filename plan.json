@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T18:58:00+01:00",
+  "updated": "2026-12-26T19:15:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -126,18 +126,23 @@
       "items": [
         {
           "t": "casa",
-          "lvl": "g",
-          "txt": "Casa · agarre 10 min",
-          "sub": "Gripper ya hecho ✓ · si quieres, extensor de dedos 2 × 20 y finaliza",
+          "lvl": "y",
+          "txt": "Casa · brazos y cuello 15 min",
+          "sub": "2 series de cada, dejando 3 en reserva · descansa 60 s · el gripper ya está hecho ✓",
           "ids": [
-            "gripR",
-            "gripL",
+            "crosshammer",
+            "ohtri1",
+            "conccurl",
+            "neckext",
+            "necklat",
             "fingerextR",
-            "fingerextL"
+            "fingerextL",
+            "gripR",
+            "gripL"
           ]
         }
       ],
-      "note": "La B pasa a mañana por la mañana. Deja la bolsa preparada esta noche."
+      "note": "Hoy nada de pierna ni abdominales, que mañana por la mañana toca la B. Son los brazos en casa de esta semana. Deja la bolsa preparada."
     },
     "2026-12-27": {
       "items": [
@@ -179,9 +184,9 @@
     "gripL": "38 kg × 15 · 3 series (vuelta suave)",
     "fingerextR": "2 × 20",
     "fingerextL": "2 × 20",
-    "crosshammer": "5 kg · 3 × 20-30 por brazo dejando 1-2 · baja en 3 s (ya hiciste 30)",
-    "conccurl": "5 kg · 3 × 20-30 por brazo dejando 1-2 · 1 s arriba y baja en 3 s (ya hiciste 30)",
-    "ohtri1": "5 kg · 3 × 15-20 por brazo dejando 1-2 · baja en 3 s y estira bien abajo (la última vez, 15)",
+    "crosshammer": "5 kg · 2 × 20-30 por brazo dejando 3 · baja en 3 s",
+    "conccurl": "5 kg · 2 × 20-30 por brazo dejando 3 · 1 s arriba y baja en 3 s",
+    "ohtri1": "5 kg · 2 × 12-15 por brazo dejando 3 · baja en 3 s y estira bien abajo",
     "mobankle": "2 × 10 por pierna · aguanta 2 s con la rodilla en la pared, sin levantar el talón",
     "mobhip": "2 × 6 cambios por lado · lento y con la espalda recta",
     "mobsquat": "2 × 30-45 s abajo · talones en el suelo",
