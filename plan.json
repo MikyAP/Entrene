@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T19:15:00+01:00",
+  "updated": "2026-12-27T14:30:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -151,10 +151,42 @@
           "s": "B",
           "lvl": "r",
           "txt": "B · Pierna 1",
-          "sub": "Por la mañana, entera · crunch inverso y leñador a mitad de sesión · prueba de RIR en la última de cuádriceps · gemelos suaves · al acabar, 15-20 min de bici o elíptica suave en vez de la piscina"
+          "sub": "Hecha ✓ · te falta solo laterales en casa: 2 × 20-25 con 5 kg bajando en 3 s, apúntalas en la B"
+        },
+        {
+          "t": "casa",
+          "lvl": "g",
+          "txt": "Casa · cuello 5 min",
+          "sub": "Extensión y lateral, suave",
+          "ids": [
+            "neckext",
+            "necklat"
+          ]
         }
       ],
-      "note": "Los domingos suelen cerrar a mediodía: intenta empezar antes de las 11:30. Hoy nada de gripper, que mañana toca la C."
+      "note": "Hoy nada de muñeca, curl invertido, gripper ni brazos: mañana toca la C y necesitas el agarre fresco. El curl femoral que falta no se recupera, vuelve en la D."
+    },
+    "2026-12-28": {
+      "items": [
+        {
+          "t": "gym",
+          "s": "C",
+          "lvl": "r",
+          "txt": "C · Torso 2",
+          "sub": "Jalón neutro justo después del press de hombro · crunch declinado a mitad de sesión · remo con el pecho o la mano bien apoyados si notas la espalda baja"
+        },
+        {
+          "t": "casa",
+          "lvl": "g",
+          "txt": "Movilidad 5 min",
+          "sub": "Por la noche: libro abierto y cadera 90/90",
+          "ids": [
+            "mobthor",
+            "mobhip"
+          ]
+        }
+      ],
+      "note": "Hoy cambias a casa de tu padre. La torre y las gomas no se estrenan hoy: con la C ya haces bastante espalda y brazo."
     }
   },
   "goals": {
@@ -169,10 +201,10 @@
     "reardelt": "5 kg × 15-20",
     "shrug": "28-30 kg × 15 (24 iba con RIR 5)",
     "benchrevcrunch": "15 reps por serie (3 en la B, 2 en la A) · a mitad de sesión",
-    "smithsquat": "27,5 kg × 10 · RIR 2 · pies adelantados, bajar a paralelo",
-    "rdl": "56,5 kg × 10 · 3 series · RIR 2",
+    "smithsquat": "27,5 kg × 10 · RIR 2 en todas · pies adelantados, bajar a paralelo",
+    "rdl": "56,5 kg × 10 · 3 series iguales · RIR 2 · si la 1.ª sale con 4 en reserva, sube a 60, sin saltos grandes",
     "legext": "41 kg · 3 × 15 · PRUEBA en la 3.ª: di cuántas crees que harás y sigue hasta que no salga otra limpia. Apunta RIR 0",
-    "legcurl": "32 kg · la 1.ª a RIR 2, descansa 2-3 min · si la 3.ª no llega a 10, hazla con 29,3",
+    "legcurl": "32 kg · 3 series, no una · la 1.ª a RIR 2, descansa 2-3 min · si la 3.ª no llega a 10, hazla con 29,3",
     "adductor": "68 kg × 15 · última serie hasta RIR 0-1",
     "abductor": "63 kg × 15 · última serie hasta RIR 0-1",
     "calf": "40 kg · 2 × 15 dejando 3 (vuelta suave)",
