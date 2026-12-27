@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T14:30:00+01:00",
+  "updated": "2026-12-27T16:10:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -164,7 +164,7 @@
           ]
         }
       ],
-      "note": "Hoy nada de muñeca, curl invertido, gripper ni brazos: mañana toca la C y necesitas el agarre fresco. El curl femoral que falta no se recupera, vuelve en la D."
+      "note": "Hoy nada de muñeca, curl invertido, gripper ni brazos: mañana toca la C y necesitas el agarre fresco."
     },
     "2026-12-28": {
       "items": [
@@ -202,9 +202,9 @@
     "shrug": "28-30 kg × 15 (24 iba con RIR 5)",
     "benchrevcrunch": "15 reps por serie (3 en la B, 2 en la A) · a mitad de sesión",
     "smithsquat": "27,5 kg × 10 · RIR 2 en todas · pies adelantados, bajar a paralelo",
-    "rdl": "56,5 kg × 10 · 3 series iguales · RIR 2 · si la 1.ª sale con 4 en reserva, sube a 60, sin saltos grandes",
+    "rdl": "60 kg × 10 · 3 series iguales · RIR 2, sin llegar al fallo · si las 3 salen limpias, la siguiente 62,5-65",
     "legext": "41 kg · 3 × 15 · PRUEBA en la 3.ª: di cuántas crees que harás y sigue hasta que no salga otra limpia. Apunta RIR 0",
-    "legcurl": "32 kg · 3 series, no una · la 1.ª a RIR 2, descansa 2-3 min · si la 3.ª no llega a 10, hazla con 29,3",
+    "legcurl": "32 kg · 3 series · la 1.ª a RIR 2, descansa 2-3 min · si la 3.ª no llega a 10, hazla con 29,3",
     "adductor": "68 kg × 15 · última serie hasta RIR 0-1",
     "abductor": "63 kg × 15 · última serie hasta RIR 0-1",
     "calf": "40 kg · 2 × 15 dejando 3 (vuelta suave)",
