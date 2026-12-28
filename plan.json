@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T19:10:00+01:00",
+  "updated": "2026-12-28T19:15:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -199,7 +199,79 @@
           "sub": "Entre las 17:00 y las 18:00 · jalón neutro justo después del press de hombro · no te dejes martillo, tríceps sobre la cabeza ni crunch declinado (este, a mitad de sesión)"
         }
       ],
-      "note": "Si llegas con el antebrazo cansado del pádel, usa los grip pads desde la primera serie del jalón. Si no te da para todo, haz lo principal: press, jalón, remo y aperturas. Pregunta en recepción el horario del sábado 2."
+      "note": "Si llegas con el antebrazo cansado del pádel, usa los grip pads desde la primera serie del jalón. Si no te da para todo, haz lo principal: press, jalón, remo y aperturas. Pregunta en recepción el horario del sábado 2 y el domingo 3."
+    },
+    "2026-12-30": {
+      "items": [
+        {
+          "t": "gym",
+          "s": "D",
+          "lvl": "r",
+          "txt": "D · Pierna 2",
+          "sub": "Curl femoral el primero · búlgara justo después de la prensa · crunch declinado y Pallof a mitad de sesión · hiperextensiones suaves"
+        }
+      ],
+      "note": "Si notas los gemelos del pádel, quítalos hoy. No hay gimnasio hasta el sábado, así que esta es importante."
+    },
+    "2026-12-31": {
+      "items": [
+        {
+          "t": "casa",
+          "lvl": "y",
+          "txt": "Casa · torre con gomas y core 35 min",
+          "sub": "Al volver del trabajo · en este orden · descansa 90 s en dominadas y fondos",
+          "ids": [
+            "deadhang",
+            "scappull",
+            "tpullband",
+            "tdips",
+            "tknee",
+            "hollow"
+          ]
+        }
+      ]
+    },
+    "2027-01-01": {
+      "items": [
+        {
+          "t": "casa",
+          "lvl": "g",
+          "txt": "Casa · agarre, cuello y movilidad 20 min",
+          "sub": "A la hora que te venga bien · suave",
+          "ids": [
+            "gripR",
+            "gripL",
+            "fingerextR",
+            "fingerextL",
+            "neckext",
+            "necklat",
+            "mobwall",
+            "mobhip"
+          ]
+        }
+      ]
+    },
+    "2027-01-02": {
+      "items": [
+        {
+          "t": "gym",
+          "s": "A",
+          "lvl": "r",
+          "txt": "A · Torso 1",
+          "sub": "Jalón justo después del remo · crunch inverso a mitad de sesión"
+        }
+      ]
+    },
+    "2027-01-03": {
+      "items": [
+        {
+          "t": "gym",
+          "s": "B",
+          "lvl": "r",
+          "txt": "B · Pierna 1",
+          "sub": "Por la mañana, en vez de la piscina · prueba de RIR en la última de cuádriceps · 15-20 min de bici suave al acabar"
+        }
+      ]
     }
   },
   "goals": {
