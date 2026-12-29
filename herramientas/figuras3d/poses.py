@@ -197,3 +197,124 @@ def shoulderpress(t,ar):
     fin(s);s.m('hombro');s.m('triceps')
     if ar:s.arrow(V(.42,1.24,.20),V(.42,1.60,.20))
     return s
+
+def bar(s,c,hl=.62,pr=.115,ez=False,sp=None):
+    """Barra a lo largo de Z con un disco por lado; ez = barra Z"""
+    q=lambda z,y=0:add(c,V(0,y,z))
+    if ez:
+        s.tube(METAL,[q(-hl),q(-.27),q(-.20,.022),q(-.075,-.016),q(.075,-.016),q(.20,.022),q(.27),q(hl)],.0125)
+    else:s.cap(METAL,q(-hl),q(hl),.0125)
+    p=sp or hl-.09
+    for z in(-1,1):s.cyl(IRON,q(z*p),ZP,pr,.017,.008);s.cyl(METAL,q(z*(p-.034)),ZP,.026,.012,.004);s.cyl(METAL,q(z*(p+.045)),ZP,.021,.028,.005)
+def arc(s,pts,r=.011):
+    s.tube(RED,pts,r);d=nrm(sub(pts[-1],pts[-2]));s.G(RED);s.k(pts[-1],.036,add(pts[-1],mul(d,.075)),.0025,.002)
+
+def _curl(t,ar,pron):
+    s=S();s.cam(42,8,1.0,(.06,.92,0));u=ss(0,1,t);p=Fr(V(0,.955));c=p.bend((0,1.10,0),-1);s.body(p,c,c.bend((0,1.54,0)))
+    f=math.radians(mix(31,122,u) if pron else mix(24,138,u));D=V(math.sin(f),-math.cos(f));N=mul(V(math.cos(f),math.sin(f)),-1 if pron else 1)
+    for i in(0,1):
+        z=1-2*i;s.leg(i,V(-.01,.092,z*.12),XP,rot(XP,UP,-z*9));el=V(.030,1.150,z*.238);wr=add(el,mul(D,LF));wr=(wr[0],wr[1],z*.225);g=add(wr,mul(D,.076),mul(N,.031));s.grab(i,g,D,N,sub(el,mul(add(s.sh[i],wr),.5)))
+    bar(s,V(g[0],g[1],0),.60,.105 if not pron else .095,ez=pron);fin(s);s.m('antebrazo' if pron else 'biceps')
+    if ar:arc(s,[V(.10+.40*math.sin(a),1.15-.40*math.cos(a),.72) for a in[math.radians(mix(25,112,j/10)) for j in range(11)]])
+    return s
+@ex
+def barbellcurl(t,ar):return _curl(t,ar,False)
+@ex
+def reversecurl(t,ar):return _curl(t,ar,True)
+
+@ex
+def rdl(t,ar):
+    s=S();s.cam(-30,9,.98,(.06,.90,0));u=ss(0,1,t);p=Fr(V(mix(0,-.20,u),mix(.955,.915,u))).bend((0,.955,0),mix(2,64,u));c=p.bend((0,1.10,0),mix(0,5,u));s.body(p,c,c.bend((0,1.54,0),mix(0,-22,u)))
+    b=mix(V(.165,.825),V(.150,.475),u)
+    for i in(0,1):z=1-2*i;s.leg(i,V(-.01,.092,z*.10),XP,rot(XP,UP,-z*6));q=add(b,V(0,0,z*.250));s.grab(i,q,sub(V(b[0]+.03,b[1]),V(s.sh[i][0],s.sh[i][1])),V(-1,0,0),V(-1,0,z*.35))
+    bar(s,b,.80,.185);fin(s);s.m('gluteo');s.m('femoral')
+    if ar:s.arrow(V(-.56,1.14,.1),V(-.56,.80,.1))
+    return s
+
+@ex
+def tpullband(t,ar):
+    s=S();s.cam(48,5,1.36,(-.16,1.24,0));u=ss(0,1,t);y=mix(.10,.565,u);x=mix(-.02,-.10,u);p=Fr(V(x-.01,.955+y),V(1,mix(0,-.10,u)),UP);c=p.bend((0,1.10,0),mix(0,-10,u));up=mix(.045,.0,u)
+    s.body(p,c,c.bend((0,1.54,0),mix(-8,-4,u)),((0,up),(0,up)));tower(s)
+    for i in(0,1):z=1-2*i;s.grab(i,V(0,2.12,z*.275),V(mix(.03,.12,u),1),V(1,mix(0,-.1,u),0),V(mix(.5,.25,u),-.7,z*1))
+    h=p.w(0,.925,0);s.leg(1,add(h,V(.02,-.82,-.10)),XP,V(.55,-.83),V(.83,.55));s.leg(0,add(h,V(-.17,-.60,.10)),XP,V(-.35,-.93),V(1,-.35))
+    kn=s.lg[0][1];w=add(kn,V(-.055,-.050,0))
+    for z in(-.055,.055):s.band(GREEN,[V(0,2.105,.085+z*.25),add(kn,V(.045,.045,z)),add(w,V(0,0,z*.85))],.0085)
+    s.band(GREEN,[add(w,V(0,0,-.047)),add(w,V(-.004,-.012,0)),add(w,V(0,0,.047))],.0085);s.cyl(GREEN,V(0,2.12,.085),ZP,.026,.022,.006)
+    fin(s)
+    for m in('dorsal','biceps'):s.m(m)
+    if ar:s.arrow(V(0,1.30,.70),V(0,1.74,.70))
+    return s
+
+@ex
+def wallhs(t,ar):
+    s=S();s.cam(-24,7,1.14,(.06,1.02,0));u=ss(0,1,t);sh=V(mix(-.36,.10,u),.622);ax=mix(.345,.335,u);dx=ax-sh[0];an=V(ax,sh[1]+math.sqrt(1.335**2-dx*dx));Y=nrm(sub(sh,an));X=nrm(V(-Y[1],Y[0]));X=X if X[0]>0 else mul(X,-1)
+    p=Fr(add(sh,mul(Y,-.477)),X,Y);c=p.bend((0,1.10,0),0);s.body(p,c,c.bend((0,1.54,0),-8),((0,.02),(0,.02)));k=c.Z[2]
+    for i in(0,1):
+        z=(1-2*i)*(1 if k>0 else -1);s.arm(i,V(sh[0]+mix(-.05,.03,u),.030,z*.225),V(-1,0,z*.8),V(1,0,z*.12),DN,.06)
+        s.leg(i,V(an[0],an[1],z*.075),X,V(.62,.785),V(.785,-.62))
+    s.box(WALL,V(.555,1.12,-.10),V(.05,1.12,.62),.004);s.mat(-.80,.44);fin(s);s.m('hombro');s.m('triceps')
+    if ar:s.arrow(V(-.42,1.30,.2),V(-.42,1.70,.2))
+    return s
+
+@ex
+def woodchop(t,ar):
+    s=S();s.cam(62,8,1.08,(.16,.98,.26));u=ss(0,1,t);p=Fr(V(-.02,mix(.93,.90,u))).bend((0,.955,0),mix(2,10,u),yaw=mix(16,-16,u));c=p.bend((0,1.10,0),mix(0,10,u),yaw=mix(16,-16,u));s.body(p,c,c.bend((0,1.54,0),mix(0,6,u),yaw=mix(6,-6,u)))
+    for i in(0,1):z=1-2*i;s.leg(i,V(-.01,.092,z*.25),V(1,0,z*.35),rot(XP,UP,-z*20))
+    a=math.radians(mix(0,1,u));g=mix(mix(V(.36,1.60,.40),V(.60,1.18,.06),min(1,2*u)),V(.38,.80,-.24),max(0,2*u-1));o=mul(add(s.sh[0],s.sh[1]),.5);D=nrm(sub(g,o));P0=V(.62,1.98,1.10);cd=nrm(sub(P0,g));N=orth(ZN,D)
+    A=orth(UP,D);N=orth(N,A);s.grab(0,add(g,mul(A,-.036)),D,N,V(-.2,-1,.6));s.grab(1,add(g,mul(A,.036)),D,mul(N,-1),V(-.2,-1,-.6));s.cap(BLACK,add(g,mul(A,-.09)),add(g,mul(A,.09)),.0135)
+    r=add(g,mul(cd,.13))
+    for y in(-.085,.085):s.cap(METAL,add(g,mul(A,y)),r,.0055)
+    s.cap(BLACK,r,P0,.0055);s.cyl(IRON,add(P0,V(0,0,.03)),XP,.055,.014,.005);stack(s,V(.62,0,1.31),ZP,2.12,u,.15)
+    fin(s);s.m('oblicuo');s.m('abdomen')
+    if ar:arc(s,[mix(V(.62,1.50,-.42),V(.62,.98,-.56),j/8) for j in range(9)])
+    return s
+
+@ex
+def ohtricepscable(t,ar):
+    s=S();s.cam(16,7,1.16,(-.30,1.08,0));u=ss(0,1,t);p=Fr(V(.0,.925)).bend((0,.955,0),12);c=p.bend((0,1.10,0),4);s.body(p,c,c.bend((0,1.54,0),-6),((.02,.03),(.02,.03)))
+    s.leg(1,V(.27,.092,-.11),XP,XP);s.leg(0,V(-.30,.135,.11),XP,V(.93,-.36),V(.36,.93));gs=[]
+    f=math.radians(mix(164,68,u));D=V(math.cos(f),math.sin(f))
+    for i in(0,1):
+        z=1-2*i;a=s.sh[i];el=add(a,mul(nrm(V(.34,.92,z*.02)),LU));wr=add(el,mul(nrm(V(D[0],D[1],-z*.42)),LF));wr=(wr[0],wr[1],z*max(.075,abs(wr[2])));Dh=nrm(add(D,V(0,0,-z*.15)));g=add(wr,mul(Dh,.076),mul(orth(V(0,0,-z),Dh),.031));gs.append(g);s.grab(i,g,Dh,V(0,0,-z),sub(el,mul(add(a,wr),.5)))
+    P0=V(-1.18,.30,0);m=mul(add(*gs),.5);d=nrm(sub(P0,m));r=add(m,mul(d,.16))
+    for i in(0,1):
+        k=cross(D,ZP);tip=add(gs[i],mul(nrm(sub(gs[i],r)),.05));s.cap(TOWEL,r,tip,.012);s.cyl(BLACK,tip,sub(gs[i],r),.020,.014,.006)
+    s.cap(BLACK,r,P0,.0055);s.cyl(IRON,P0,ZP,.06,.014,.005);s.box(METAL,V(-1.24,.30,0),V(.05,.02,.02));stack(s,V(-1.42,0,0),XP,2.12,u,.15)
+    fin(s);s.m('triceps')
+    if ar:arc(s,[V(.19+.50*math.cos(a),1.70+.50*math.sin(a),0) for a in[math.radians(mix(140,82,j/8)) for j in range(9)]])
+    return s
+
+@ex
+def smithincline(t,ar):
+    s=S();s.cam(50,10,1.08,(-.22,.96,0));u=ss(0,1,t);a=math.radians(38);Y=V(-math.cos(a),math.sin(a));X=V(math.sin(a),math.cos(a));p=Fr(V(.02,.565),X,Y);c=p.bend((0,1.10,0),-3);s.body(p,c,c.bend((0,1.54,0),10))
+    b0=c.w(.152,1.335,0);b=add(b0,V(0,mix(.0,.405,u)))
+    for i in(0,1):
+        z=1-2*i;s.leg(i,V(.55,.092,z*.23),V(.3,1,z*.15),rot(XP,UP,-z*14));s.grab(i,add(b,V(0,0,z*.36)),V(.0,1),XP,V(mix(.45,.3,u),-1,z*.9))
+        s.box(METAL,V(b[0],1.03,z*.66),V(.028,1.03,.028));s.box(METAL,V(b[0],.024,z*.66),V(.40,.024,.03));s.cyl(METAL,V(b[0],b[1],z*.66),UP,.042,.045,.006)
+    s.box(METAL,V(b[0],2.05,0),V(.028,.024,.66));bar(s,b,.98,.135,sp=.82)
+    s.slab(PAD,p.w(-.160,1.265,0),V(.44,.032,.16),.014,.04,Y,X);s.slab(PAD,V(.16,.405,0),V(.20,.032,.18),.014,.04,nrm(V(1,.10)),UP)
+    s.box(METAL,V(.12,.20,0),V(.03,.19,.03));s.cap(METAL,p.w(-.20,1.40,0),V(-.40,.04,0),.024);s.box(METAL,V(-.12,.026,0),V(.42,.024,.032));s.box(METAL,V(-.46,.026,0),V(.03,.024,.24));s.box(METAL,V(.28,.026,0),V(.03,.024,.22))
+    fin(s);s.m('pecho_alto');s.m('hombro_ant')
+    if ar:s.arrow(V(.10,.96,.30),V(.10,1.32,.30))
+    return s
+
+@ex
+def pistol(t,ar):
+    s=S();s.cam(-14,7,1.0,(.12,.92,0));u=ss(0,1,t);p=Fr(V(mix(.0,-.21,u),mix(.945,.485,u))).bend((0,.955,0),mix(8,40,u));c=p.bend((0,1.10,0),mix(0,8,u));s.body(p,c,c.bend((0,1.54,0),mix(-4,-34,u)))
+    s.leg(1,V(-.01,.092,-.07),V(1,0,-.12),XP);h=p.w(0,.925,HP);q=math.radians(mix(-52,-6,u));s.leg(0,add(h,V(.828*math.cos(q),.828*math.sin(q),.10)),UP,V(-math.sin(q)*.95+math.cos(q)*.3,math.cos(q)*.95+math.sin(q)*.3),V(-math.cos(q),-math.sin(q)+.3))
+    G=V(.545,mix(1.12,1.00,u))
+    s.grab(0,add(G,V(.0,.045,.026)),V(1,-.02,-.25),V(0,0,-1),V(-.2,-1,.6));s.grab(1,add(G,V(.0,-.045,-.026)),V(1,-.02,.25),V(0,0,1),V(-.2,-1,-.6))
+    s.box(WOOD,V(.578,1.05,0),V(.034,1.05,.026),.004);s.box(WALL,V(.72,1.05,-.42),V(.10,1.05,.40),.004)
+    fin(s);s.m('cuadriceps');s.m('gluteo')
+    if ar:s.arrow(V(-.56,1.20,.1),V(-.56,.84,.1))
+    return s
+
+@ex
+def sideplank(t,ar):
+    s=S();s.cam(8,11,.98,(-.03,.46,0));u=ss(0,1,t);Sx=V(.46,.525,0);Y=nrm(mix(V(.80,.60),V(.955,.297),u));p=Fr(add(Sx,mul(Y,-.477)),ZP,Y);c=p.bend((0,1.10,0),0,roll=mix(-14,0,u));q=c.w(0,1.432,0);p.o=add(p.o,sub(Sx,q));c=p.bend((0,1.10,0),0,roll=mix(-14,0,u));s.body(p,c,c.bend((0,1.54,0),0,roll=mix(-6,-3,u)))
+    s.leg(1,V(-.845,.062,-.02),ZP,ZP,XP);s.leg(0,V(-.835,.165,.01),ZP,ZP,XP)
+    a=s.sh[1];s.arm(1,V(a[0]+.02,.045,a[2]+.245),V(0,-1,-.3),V(0,0,1),V(-1,0,0),.9)
+    w=p.w(.045,1.02,.165);s.arm(0,add(w,V(.0,.035,.0)),V(-.1,1,-.55),V(-.75,-.35,.5),V(-.1,-1,-.2),.12)
+    s.mat(-1.05,.86,.36,.08);fin(s);s.m('oblicuo')
+    if ar:s.arrow(V(-.02,.86,.1),V(-.02,1.14,.1))
+    return s

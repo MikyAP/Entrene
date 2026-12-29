@@ -17,4 +17,4 @@ python3 fin.py bandrow,slcalf          # guarda en ../../mi3d
 
 **Añadir un ejercicio:** copiar una función parecida de `poses.py`, cambiar las posiciones de manos y pies, revisarla con `hoja.py` y sacar las finales con `fin.py`. En la app hay que añadir el id a `M3`.
 
-**Historia:** el 29/12/2026 se rehízo desde cero porque el primer programa se perdió. Las posturas de los 80 primeros ejercicios no están aquí (salvo `extrot` y `shoulderpress`, rehechas el mismo día), solo sus imágenes en `mi3d/`. Si hay que cambiar alguno, se escribe su postura de nuevo.
+**Historia:** el 29/12/2026 se rehízo desde cero porque el primer programa se perdió. Las posturas de los 80 primeros ejercicios no están aquí (salvo las 12 que se rehicieron ese mismo día: `extrot`, `shoulderpress`, `barbellcurl`, `reversecurl`, `rdl`, `tpullband`, `wallhs`, `woodchop`, `ohtricepscable`, `smithincline`, `pistol` y `sideplank`), solo sus imágenes en `mi3d/`. Si hay que cambiar alguno, se escribe su postura de nuevo.
