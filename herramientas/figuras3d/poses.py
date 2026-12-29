@@ -156,3 +156,44 @@ def bandpallof(t,ar):
     fin(s);s.m('abdomen');s.m('oblicuo')
     if ar:s.arrow(V(.42,1.48,0),V(.80,1.48,0))
     return s
+
+# ---- gimnasio ----
+def stack(s,c,ax,h=2.0,lift=0.,w=.15):
+    """Torre de placas: c base (x,0,z), ax dirección horizontal entre los dos postes, lift 0-1 cuánto sube el peso"""
+    ax=nrm(ax);n=cross(ax,UP);q=lambda a,y,b=0:add(V(c[0],y,c[2]),mul(ax,a),mul(n,b))
+    for a in(-w,w):s.box(METAL,q(a,h/2),V(.025,h/2,.025),.004,ax)
+    s.box(METAL,q(0,h-.02),V(w+.025,.025,.025),.004,ax);s.box(METAL,q(0,.025),V(w+.07,.025,.09),.004,ax)
+    for a in(-.05,.05):s.cap(METAL,q(a,.05),q(a,h-.04),.008)
+    s.cap(BLACK,q(0,.5),q(0,h-.04),.005);up=.34*lift
+    for k in range(7):s.box(IRON,q(0,.085+.047*k),V(.105,.0215,.055),.004,ax)
+    for k in range(5):s.box(IRON,q(0,.085+.047*(k+7)+up),V(.105,.0215,.055),.004,ax)
+
+@ex
+def extrot(t,ar):
+    s=S();s.cam(66,13,1.02,(.10,.95,-.34));u=ss(0,1,t);p=Fr(V(0,.955));c=p.bend((0,1.10,0));s.body(p,c,c.bend((0,1.54,0)))
+    for i in(0,1):z=1-2*i;s.leg(i,V(-.01,.092,z*.12),XP,rot(XP,UP,-z*10))
+    th=math.radians(mix(52,-48,u));D=V(math.cos(th),0,-math.sin(th));N=V(-math.sin(th),0,-math.cos(th));el=V(.035,1.152,.240);g=add(el,mul(D,LF+.076),mul(N,.031));a=s.sh[0];wr=add(el,mul(D,LF))
+    s.grab(0,g,D,N,sub(el,mul(add(a,wr),.5)));s.arm(1,V(.03,.92,-.285),V(-1,0,-.3))
+    P0=V(.38,1.152,-1.02);d=nrm(sub(P0,g));s.cap(BLACK,add(g,V(0,-.058)),add(g,V(0,.058)),.0135)
+    r=add(g,mul(d,.115))
+    for y in(-.055,.055):s.cap(METAL,add(g,V(0,y)),r,.0055)
+    s.cap(BLACK,r,P0,.0055);s.cyl(IRON,add(P0,V(0,0,-.03)),V(1,0,0),.055,.014,.005);stack(s,V(.38,0,-1.22),V(0,0,1),2.05,u,.15)
+    fin(s);a,_,_,uu,_,_=s.ar[0];ou=orth(V(-.35,0,1),uu);s.paint(add(a,mul(uu,.045),mul(ou,.046)),uu,ou,(.075,.040,.050))
+    if ar:
+        q=[V(.035+.47*math.cos(k),1.33,.24-.47*math.sin(k)) for k in[math.radians(mix(40,-32,j/8)) for j in range(9)]]
+        s.tube(RED,q,.011);d=nrm(sub(q[-1],q[-2]));s.G(RED);s.k(q[-1],.036,add(q[-1],mul(d,.075)),.0025,.002)
+    return s
+
+@ex
+def shoulderpress(t,ar):
+    s=S();s.cam(33,8,1.06,(-.10,.88,0));u=ss(0,1,t);p=Fr(V(-.10,.565),nrm(V(1,.02)),UP).bend((0,.955,0),-6);c=p.bend((0,1.10,0),2);up=mix(0,.035,u);s.body(p,c,c.bend((0,1.54,0),3),((0,up),(0,up)));g={}
+    for i in(0,1):
+        z=1-2*i;s.leg(i,V(.40,.092,z*.17),V(.3,1,z*.12),rot(XP,UP,-z*8));g[i]=V(mix(.055,-.005,u),mix(1.175,1.585,u),z*mix(.385,.275,u));s.grab(i,g[i],V(-.05,1,0),XP,V(mix(.16,.06,u),-1,z*mix(.55,1.5,u)))
+        s.cap(BLACK,add(g[i],V(0,0,-z*.060)),add(g[i],V(0,0,z*.062)),.0155);k=V(-.60,1.36,z*.47);e=add(g[i],V(0,0,z*.070));e2=V(e[0],e[1],z*.47)
+        s.cap(METAL,e,e2,.015);s.cap(METAL,e2,k,.018);s.cyl(METAL,k,ZP,.042,.026,.006)
+    s.box(METAL,V(-.60,1.36,0),V(.022,.022,.45));s.slab(PAD,V(-.02,.445,0),V(.22,.036,.20),.014,.04);b=nrm(V(-.10,1));s.slab(PAD,V(-.285,.83,0),V(.036*8,.034,.17),.014,.04,b,V(1,.10))
+    s.box(METAL,V(-.02,.22,0),V(.035,.20,.035));s.box(METAL,V(-.20,.028,0),V(.44,.028,.035));s.box(METAL,V(.20,.028,0),V(.03,.028,.24));s.box(METAL,V(-.40,.66,0),V(.028,.66,.03));s.box(METAL,V(-.40,1.30,0),V(.20,.022,.022))
+    stack(s,V(-.66,0,0),V(0,0,1),1.62,u,.16)
+    fin(s);s.m('hombro');s.m('triceps')
+    if ar:s.arrow(V(.42,1.24,.20),V(.42,1.60,.20))
+    return s
