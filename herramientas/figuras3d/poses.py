@@ -122,7 +122,7 @@ def supine(s,hy,look=0,sx=-.44,sy=.115):
     return p
 @ex
 def slbridge(t,ar):
-    s=S();s.cam(20,11,.86,(.13,.44,0));u=ss(0,1,t);p=supine(s,mix(.128,.40,u));s.leg(0,V(.47,.092,.10),UP,XP)
+    s=S();s.cam(20,11,.89,(.10,.44,0));u=ss(0,1,t);p=supine(s,mix(.128,.40,u));s.leg(0,V(.47,.092,.10),UP,XP)
     h,kn=s.lg[0][0],s.lg[0][1];d=nrm(sub(kn,h));D=nrm(mix(V(d[0],d[1]),V(.80,.60),.35));h1=p.w(-.004,.925,-HP);s.leg(1,add(h1,mul(D,.832)),UP,V(-D[1]*.95+D[0]*.25,D[0]*.95+D[1]*.25),mul(D,-1))
     s.mat(-.90,.86);fin(s);s.m('gluteo');s.m('femoral')
     if ar:s.arrow(V(-.02,.60,.30),V(-.02,.86,.30))
@@ -137,13 +137,13 @@ def towelcurl(t,ar):
 
 @ex
 def slcalf(t,ar):
-    s=S();s.cam(-30,8,1.10,(.18,1.06,0));u=ss(0,1,t);a=math.radians(mix(17,-40,u));F=V(math.cos(a),math.sin(a));U=V(-F[1],F[0]);B=V(.11,.175);k=add(B,mul(F,-.105),mul(U,.086))
+    s=S();s.cam(-30,8,1.12,(.12,1.02,0));u=ss(0,1,t);a=math.radians(mix(17,-40,u));F=V(math.cos(a),math.sin(a));U=V(-F[1],F[0]);B=V(.11,.175);k=add(B,mul(F,-.105),mul(U,.086))
     s.box(WOOD,V(.30,.0865,0),V(.23,.0865,.30),.008);s.box(WALL,V(.71,1.02,0),V(.05,1.02,.46),.004)
     p=Fr(V(k[0]+.012,k[1]+.860),nrm(V(1,-.03)),UP);c=p.bend((0,1.10,0),1);s.body(p,c,c.bend((0,1.54,0)))
     s.leg(0,add(k,V(0,0,.05)),XP,F,U);h=p.w(0,.925,-HP);s.leg(1,add(h,V(-.27,-.60,0)),V(1,.1),V(-.15,-1),V(1,-.15))
     s.arm(1,V(.635,mix(1.30,1.36,u),-.20),V(-.2,-1,-.4),V(.0,1),XP,.05);q=add(s.sh[0],V(.03,-.605,.055));s.grab(0,q,DN,ZN,V(-1,0,.35));s.dumb(q,XP)
     fin(s);s.m('gemelo',only=0);s.m('soleo',only=0)
-    if ar:s.arrow(V(-.34,.22,.05),V(-.34,.56,.05))
+    if ar:s.arrow(V(-.62,.30,.05),V(-.62,.64,.05))
     return s
 
 @ex

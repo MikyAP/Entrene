@@ -51,12 +51,16 @@ static float grp(const G*q,V p){float d=1e9f;for(int i=0;i<q->n;i++){const P*a=&
   for(int i=q->n;i<q->n+q->nc;i++){const P*a=&q->p[i];float e=-prim(a,p);float k=.012f;float h=mx(k-fabsf(d-e),0)/k;d=mx(d,e)+h*h*k*.25f;}
   return d;}
 static float map(V p,int*id){float d=1e9f;int b=-1;for(int i=0;i<ng;i++){float bd=len(sub(p,g[i].bc))-g[i].br;if(bd>=d)continue;float e=grp(&g[i],p);if(e<d){d=e;b=i;}}if(id)*id=b;return d;}
+/* map solo con los grupos cercanos a un rayo */
+typedef struct{int n,i[200];}LS;
+static void pick(LS*l,V o,V d,float m){l->n=0;for(int i=0;i<ng;i++){V c=sub(g[i].bc,o);float b=dot(c,d),R=g[i].br+m;if(b<-R)continue;if(dot(c,c)-b*b<R*R)l->i[l->n++]=i;}}
+static float mapl(const LS*l,V p,int*id){float d=1e9f;int b=-1;for(int k=0;k<l->n;k++){int i=l->i[k];float bd=len(sub(p,g[i].bc))-g[i].br;if(bd>=d)continue;float e=grp(&g[i],p);if(e<d){d=e;b=i;}}if(id)*id=b;return d;}
 static V nor(V p){const float e=.0009f;V n=v3(0,0,0);static const float s[4][3]={{1,-1,-1},{-1,-1,1},{-1,1,-1},{1,1,1}};
   for(int i=0;i<4;i++){V k=v3(s[i][0],s[i][1],s[i][2]);n=add(n,mul(k,map(add(p,mul(k,e)),0)));}return nrm(n);}
-static float shd(V p,V l,float w){float r=1,t=.012f;for(int i=0;i<70&&t<3.2f;i++){float h=map(add(p,mul(l,t)),0);r=mn(r,.5f+.5f*h/(w*t));if(r<=0)break;t+=cl(h,.006f,.16f);}
+static float shd(V p,V l,float w){LS q;pick(&q,p,l,w*1.6f);if(!q.n)return 1;float r=1,t=.012f;for(int i=0;i<70&&t<3.2f;i++){float h=mapl(&q,add(p,mul(l,t)),0);r=mn(r,.5f+.5f*h/(w*t));if(r<=0)break;t+=cl(h,.006f,.16f);}
   r=cl(r,0,1);return r*r*(3-2*r);}
 static float aoc(V p,V n){float o=0,s=1;for(int i=1;i<6;i++){float h=.012f+.034f*i;o+=(h-map(add(p,mul(n,h)),0))*s;s*=.8f;}return cl(1-1.9f*o,0,1);}
-static float aog(V p){float o=0,s=1;for(int i=1;i<6;i++){float h=.03f*i;o+=mx(0,h-map(add(p,v3(0,h,0)),0))*s;s*=.8f;}return cl(1-1.7f*o,0,1);}
+static float aog(V p){if(map(p,0)>.45f)return 1;float o=0,s=1;for(int i=1;i<6;i++){float h=.03f*i;o+=mx(0,h-map(add(p,v3(0,h,0)),0))*s;s*=.8f;}return cl(1-1.7f*o,0,1);}
 static V rd3(char**s){V a;a.x=strtof(*s,s);a.y=strtof(*s,s);a.z=strtof(*s,s);return a;}
 static void load(const char*f){FILE*h=fopen(f,"r");char L[1024];static P pool[6000];int pc=0;G*c=0;
   while(fgets(L,1024,h)){char*s=L+1;char t=L[0];
@@ -80,7 +84,7 @@ static V L,Lf,Rt,Up,Fw;
 static V bg(float u,float v){float r=sqrtf((u-.02f)*(u-.02f)+(v+.02f)*(v+.02f)*1.05f)*2;float k=1-ss(0,1.25f,r);return v3((203+37*k)/255,(222+24*k)/255,(237+13*k)/255);}
 static V shade(V o,V d,float u,float v){float t=0,tg=d.y<-1e-4f?-o.y/d.y:1e9f;float t0=1e9f,t1=0;
   for(int i=0;i<ng;i++){V c=sub(g[i].bc,o);float b=dot(c,d),h=g[i].br*g[i].br-(dot(c,c)-b*b);if(h<0)continue;h=sqrtf(h);t0=mn(t0,b-h);t1=mx(t1,b+h);}
-  t1=mn(t1,tg);int id=-1,hit=0;V p;if(t0<t1){t=mx(t0,0);for(int i=0;i<150&&t<t1;i++){p=add(o,mul(d,t));float h=map(p,&id);if(h<.00045f){hit=1;break;}t+=h*.92f;}}
+  t1=mn(t1,tg);int id=-1,hit=0;V p;LS q0;pick(&q0,o,d,.001f);if(t0<t1){t=mx(t0,0);for(int i=0;i<150&&t<t1;i++){p=add(o,mul(d,t));float h=mapl(&q0,p,&id);if(h<.00045f){hit=1;break;}t+=h*.92f;}}
   V B=bg(u,v);
   if(!hit){if(tg>1e8f)return B;p=add(o,mul(d,tg));float R=sqrtf(p.x*p.x+p.z*p.z);if(R>3.5f)return B;float s=shd(add(p,v3(0,.002f,0)),L,.10f),a=aog(p);
     float k=(1-s)*.50f*cl(1.35f-R*.38f,0,1)+(1-a)*.42f;k=mn(k,.72f);V c=v3(.33f,.41f,.52f);return add(mul(B,1-k),mul(c,k));}
@@ -99,7 +103,12 @@ static V shade(V o,V d,float u,float v){float t=0,tg=d.y<-1e-4f?-o.y/d.y:1e9f;fl
 int main(int ac,char**av){load(av[1]);int N=atoi(av[3]),S=ac>4?atoi(av[4]):2;Fw=nrm(sub(ct,cp));Rt=nrm(crs(Fw,v3(0,1,0)));Up=crs(Rt,Fw);
   V bk=nrm(v3(-Fw.x,0,-Fw.z));L=nrm(add(add(mul(Rt,.44f),v3(0,1.35f,0)),mul(bk,.60f)));Lf=nrm(add(add(mul(Rt,-.7f),v3(0,.25f,0)),mul(bk,.7f)));
   unsigned char*o=malloc(N*N*3);float f=tanf(fov*.5f*3.14159265f/180)*2;
+  V*b=malloc(sizeof(V)*N*N);
+  /* 1.ª pasada: una muestra por píxel; 2.ª: S×S muestras solo donde hay bordes */
   #pragma omp parallel for schedule(dynamic,8)
-  for(int y=0;y<N;y++)for(int x=0;x<N;x++){V a=v3(0,0,0);for(int j=0;j<S;j++)for(int i=0;i<S;i++){float u=(x+(i+.5f)/S)/N-.5f,v=.5f-(y+(j+.5f)/S)/N;V d=nrm(add(Fw,add(mul(Rt,u*f),mul(Up,v*f))));a=add(a,shade(cp,d,u,v));}
-    a=mul(a,255.f/(S*S));unsigned char*q=o+(y*N+x)*3;q[0]=cl(a.x+.5f,0,255);q[1]=cl(a.y+.5f,0,255);q[2]=cl(a.z+.5f,0,255);}
+  for(int y=0;y<N;y++)for(int x=0;x<N;x++){float u=(x+.5f)/N-.5f,v=.5f-(y+.5f)/N;b[y*N+x]=shade(cp,nrm(add(Fw,add(mul(Rt,u*f),mul(Up,v*f)))),u,v);}
+  #pragma omp parallel for schedule(dynamic,8)
+  for(int y=0;y<N;y++)for(int x=0;x<N;x++){V a=b[y*N+x];float e=0;for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){int X=x+i,Y=y+j;if(X<0||Y<0||X>=N||Y>=N)continue;V q=sub(b[Y*N+X],a);e=mx(e,mx(fabsf(q.x),mx(fabsf(q.y),fabsf(q.z))));}
+    if(S>1&&e>.022f){a=v3(0,0,0);for(int j=0;j<S;j++)for(int i=0;i<S;i++){float u=(x+(i+.5f)/S)/N-.5f,v=.5f-(y+(j+.5f)/S)/N;a=add(a,shade(cp,nrm(add(Fw,add(mul(Rt,u*f),mul(Up,v*f)))),u,v));}a=mul(a,1.f/(S*S));}
+    a=mul(a,255);unsigned char*q=o+(y*N+x)*3;q[0]=cl(a.x+.5f,0,255);q[1]=cl(a.y+.5f,0,255);q[2]=cl(a.z+.5f,0,255);}
   FILE*h=fopen(av[2],"wb");fprintf(h,"P6 %d %d 255\n",N,N);fwrite(o,1,N*N*3,h);fclose(h);return 0;}
