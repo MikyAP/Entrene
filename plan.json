@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T14:05:00+01:00",
+  "updated": "2026-12-29T23:45:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -196,10 +196,10 @@
           "s": "C",
           "lvl": "r",
           "txt": "C · Torso 2",
-          "sub": "Entre las 17:00 y las 18:00 · calienta bien el hombro antes del press · jalón neutro justo después · no te dejes martillo, tríceps sobre la cabeza ni crunch declinado (este, a mitad de sesión) · sin bici al acabar, ya hiciste pádel"
+          "sub": "Hecha entera ✓"
         }
       ],
-      "note": "Si llegas con el antebrazo cansado del pádel, usa los grip pads desde la primera serie del jalón. Si no te da para todo, haz lo principal: press, jalón, remo y aperturas. Pregunta en recepción el horario del sábado 2 y el domingo 3."
+      "note": "Día completo: pádel y C. A dormir."
     },
     "2026-12-30": {
       "items": [
@@ -208,10 +208,10 @@
           "s": "D",
           "lvl": "r",
           "txt": "D · Pierna 2",
-          "sub": "Curl femoral el primero · búlgara justo después de la prensa · crunch declinado y Pallof a mitad de sesión · hiperextensiones suaves"
+          "sub": "Curl femoral el primero · búlgara justo después de la prensa · core a mitad de sesión · hiperextensiones suaves · Scott y press francés a RIR 2, que los brazos vienen cargados del martes · intenta no pasar de 100 min"
         }
       ],
-      "note": "Si notas los gemelos del pádel, quítalos hoy. No hay gimnasio hasta el sábado, así que esta es importante."
+      "note": "Gemelos: si los notas cargados del pádel, quítalos y ya está. No hay gimnasio hasta el sábado, así que esta es importante. Pregunta el horario del sábado 2 y el domingo 3 si no lo has hecho."
     },
     "2026-12-31": {
       "items": [
@@ -281,10 +281,10 @@
     "barbellcurl": "Barra Z 16,5-17,5 kg × 10-12 · 3 series · 2 min (14 se quedó corto)",
     "pushdownaj": "20,3 kg · hasta hacer 3 × 12, luego sube",
     "smithincline": "25 kg · 3 × 12 → la siguiente 27,5",
-    "serratuspunch": "18 kg × 12 por brazo · 2 series (con 16 llevas varias sesiones en 15); si baja de 10, vuelve a 16",
+    "serratuspunch": "20 kg × 12 por brazo · 2 series (con 18 ya salió 2 × 15); si baja de 10, vuelve a 18",
     "latraise": "7 kg × 15 · ángulo nuevo · última serie hasta RIR 0-1",
-    "reardelt": "5 kg × 15-20",
-    "shrug": "28-30 kg × 15 (24 iba con RIR 5)",
+    "reardelt": "6 kg × 12-15 (con 5 ya salieron 20 y 17)",
+    "shrug": "28 kg × 12-15 · 2 series (con 26 iba sobrado)",
     "benchrevcrunch": "15 reps por serie (3 en la B, 2 en la A) · a mitad de sesión",
     "smithsquat": "27,5 kg × 10 · RIR 2 en todas · pies adelantados, bajar a paralelo",
     "rdl": "60 kg × 10 · 3 series iguales · RIR 2, sin llegar al fallo · si las 3 salen limpias, la siguiente 62,5-65",
@@ -313,11 +313,11 @@
     "mobwall": "2 × 10 lentos · sin despegar codos ni manos de la pared",
     "wristcurldb": "6-7 kg · 2 × 15-20 por mano dejando 3",
     "wristextdb": "4-5 kg · 2 × 15-20 por mano dejando 3",
-    "shoulderpress": "34,3 kg × 10 · 4 series a RIR 2; si salen, la siguiente 36,5 aprox.",
-    "neutralpulldown": "41 kg aprox. × 8-12 · 3 series (con 38,5 ya hiciste 3 × 12)",
-    "row": "22 kg × 10-12 · 3 series (con 20 ya sale 3 × 12)",
-    "dbfly": "12 kg × 15 · 3 series · codos fijos",
-    "bayescurl": "2,3 kg · 2 × 15-20, bajando en 3 s",
+    "shoulderpress": "36 kg × 10 · 4 series a RIR 2; si salen las 4, la siguiente 38,5 aprox.",
+    "neutralpulldown": "41 kg × 10-12 · 3 series · la 1.ª y la 2.ª a RIR 2, descansa 2-3 min · sube cuando salgan 3 × 12",
+    "row": "24 kg × 8-10 · 3 series a RIR 2 (con 22 ya salió 3 × 12); si baja de 8, vuelve a 22",
+    "dbfly": "14 kg × 10-12 · 3 series · codos fijos (con 12 ya salió 3 × 15)",
+    "bayescurl": "4,5 kg × 10-15 · 2 series · baja en 3 s · sube cuando salgan 2 × 15",
     "abwheel": "3 × 8-10 · para si se te arquea la espalda; si salen 10 limpias, llega un poco más lejos",
     "hollow": "3 × 30 s · zona lumbar pegada al suelo; si se despega, sube más las piernas",
     "pistol": "3 × 5-8 por pierna · baja en 3 s hasta la silla y ayúdate lo justo con las manos",
@@ -325,8 +325,8 @@
     "tibialis": "2 × 20-25 · aguanta 1 s arriba",
     "slowpushup": "4 series · baja en 3 s · hasta que te queden 1-2 · si pasas de 12, ponte una mochila con libros",
     "wallhs": "3 × 20-30 s · de cara a la pared, empujando el suelo · baja caminando antes de ir justo",
-    "hammercurl": "8 kg × 10-12 · 3 series · 2 min de descanso (con 10 solo salían 5-7)",
-    "ohtricepscable": "13,5 kg × 10-12 · 3 series (con 11,3 ya hiciste 3 × 15)",
+    "hammercurl": "9 kg × 10-15 · 3 series · la 1.ª a RIR 2 y 2 min de descanso, para que la 3.ª no baje de 10",
+    "ohtricepscable": "13,5 kg × 10-12 · 3 series · la 1.ª a RIR 2 y 2 min de descanso, para que la 3.ª no baje de 10",
     "declinecrunch": "17,5 kg × 12-15 · 2-3 series · a mitad de sesión",
     "hipthrust": "85 kg aprox. × 8-12 · 4 series (con 81 ya llegaste a 15)",
     "legpress": "57,5-60 kg × 10-12 · 3 series (55 ya salió dos veces a 3 × 12)",
