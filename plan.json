@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T10:35:00+01:00",
+  "updated": "2026-12-29T14:05:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -188,15 +188,15 @@
         {
           "t": "evento",
           "lvl": "y",
-          "txt": "Pádel por la mañana",
-          "sub": "Calienta 5 min antes, sobre todo gemelos y hombro · apúntalo en + Actividad"
+          "txt": "Pádel por la mañana ✓",
+          "sub": "Hecho · 70 min"
         },
         {
           "t": "gym",
           "s": "C",
           "lvl": "r",
           "txt": "C · Torso 2",
-          "sub": "Entre las 17:00 y las 18:00 · jalón neutro justo después del press de hombro · no te dejes martillo, tríceps sobre la cabeza ni crunch declinado (este, a mitad de sesión)"
+          "sub": "Entre las 17:00 y las 18:00 · calienta bien el hombro antes del press · jalón neutro justo después · no te dejes martillo, tríceps sobre la cabeza ni crunch declinado (este, a mitad de sesión) · sin bici al acabar, ya hiciste pádel"
         }
       ],
       "note": "Si llegas con el antebrazo cansado del pádel, usa los grip pads desde la primera serie del jalón. Si no te da para todo, haz lo principal: press, jalón, remo y aperturas. Pregunta en recepción el horario del sábado 2 y el domingo 3."
