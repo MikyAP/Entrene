@@ -68,14 +68,14 @@ def pikepush(t,ar):
     return s
 
 def push(s,u,ax=-.86,ay=.186,y0=.565,y1=.185,wx=.44,elb=lambda z:V(-.8,.45,z*.85)):
-    L=1.300;y=mix(y0,y1,u);dy=y-ay;sh=V(ax+math.sqrt(L*L-dy*dy),y);p,c,h=line(sh,(sh[0]-ax,dy),0,0,mix(-14,-10,u));s.body(p,c,h);hands_floor(s,wx,.235,elb,);toes(s,ax,ay);return c
+    L=1.337;y=mix(y0,y1,u);dy=y-ay;sh=V(ax+math.sqrt(L*L-dy*dy),y);p,c,h=line(sh,(sh[0]-ax,dy),0,0,mix(-14,-10,u));s.body(p,c,h);hands_floor(s,wx,.235,elb,);toes(s,ax,ay);return c
 @ex
 def bandpush(t,ar):
     s=S();s.cam(24,13,.96,(-.03,.38,0));u=ss(0,1,t);c=push(s,u)
     for d in(0,.030):
         pts=[]
         for i in(0,1):
-            z=1-2*i;el=s.ar[i][1];q=[V(.50,.014,z*.235),V(.485+d,.040,z*.282),add(s.sh[i],c.d(-.055-d*.3,-.035-d,z*.066)),c.w(-.118,1.385-d,z*.135),c.w(-.130,1.375-d,z*.06)];pts=pts+q if i==0 else pts+q[::-1]
+            z=1-2*i;el=s.ar[i][1];q=[V(.50,.014,z*.235),V(.480+d,.045,z*.305),add(s.sh[i],c.d(-.050-d*.3,-.045-d,z*.088)),c.w(-.085,1.400-d,z*.185),c.w(-.122,1.385-d,z*.120),c.w(-.130,1.375-d,z*.05)];pts=pts+q if i==0 else pts+q[::-1]
         s.band(PURPLE,pts,.0075)
     s.mat(-1.10,.86);fin(s)
     for m in('pecho','triceps'):s.m(m)
@@ -83,7 +83,7 @@ def bandpush(t,ar):
     return s
 @ex
 def declinepush(t,ar):
-    s=S();s.cam(24,12,.94,(-.14,.48,0));u=ss(0,1,t);s.slab(PAD,V(-.93,.445,0),V(.17,.026,.23),.012,.03)
+    s=S();s.cam(24,12,.96,(-.07,.48,0));u=ss(0,1,t);s.slab(PAD,V(-.93,.445,0),V(.17,.026,.23),.012,.03)
     for a in(-.13,.13):
         for b in(-.18,.18):s.box(METAL,V(-.93+a,.21,b),V(.015,.21,.015))
     push(s,u,-.875,.655,.575,.20,.42);s.mat(-.66,.90);fin(s)

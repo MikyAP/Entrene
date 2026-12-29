@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T19:15:00+01:00",
+  "updated": "2026-12-29T10:35:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -226,7 +226,7 @@
             "tpullband",
             "tdips",
             "tknee",
-            "hollow"
+            "bandpallof"
           ]
         }
       ]
@@ -340,6 +340,7 @@
     "tpullband": "3 × 5-8 · empieza con la goma morada (si pasas de 8 limpias, negra) · apunta el color en la nota",
     "negpullup": "3 × 3 · baja en 3-5 s · si no aguantas 2 s, para",
     "tdips": "3 × 5-8 · hasta 90° de codo · dejando 2; si no salen 5, aguanta arriba 20 s",
-    "tknee": "3 × 10-12 · sin balanceo"
+    "tknee": "3 × 10-12 · sin balanceo",
+    "bandpallof": "3 × 10-12 por lado · goma morada enganchada a la torre a la altura del pecho · aguanta 2 s con los brazos estirados"
   }
 }
