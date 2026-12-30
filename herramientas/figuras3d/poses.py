@@ -318,3 +318,26 @@ def sideplank(t,ar):
     s.mat(-1.05,.86,.36,.08);fin(s);s.m('oblicuo')
     if ar:s.arrow(V(-.02,.86,.1),V(-.02,1.14,.1))
     return s
+
+@ex
+def glutekick(t,ar):
+    """Matrix 'Glúteos': de pie, pecho y antebrazos apoyados, se empuja la placa hacia atrás con la planta"""
+    s=S();s.cam(-30,9,1.04,(-.06,.92,-.05));u=ss(0,1,t);H=.075
+    p=Fr(V(-.02,.945+H-.01)).bend((0,.955,0),22);c=p.bend((0,1.10,0),7);s.body(p,c,c.bend((0,1.54,0),-20))
+    s.leg(1,V(-.02,.092+H,-.075),XP,XP)
+    piv=V(-.20,1.50);a=math.radians(mix(13,44,u));k=add(piv,V(-.88*math.sin(a),-.88*math.cos(a)));b=math.radians(mix(4,26,u));Uu=V(math.cos(b),math.sin(b));F=V(Uu[1],-Uu[0]);zf=.105
+    s.leg(0,add(k,mul(Uu,.108),mul(F,-.045),V(0,0,zf)),V(1,-.25),F,Uu)
+    s.G(PAD);s.r(add(k,V(0,0,zf-.02)),F,Uu,(.125,.014,.085),.010,.03)
+    zl=-.33;s.cap(METAL,add(k,mul(Uu,-.03),V(0,0,zf+.02)),add(k,mul(Uu,-.03),V(0,0,zl)),.018);s.cap(METAL,add(k,mul(Uu,-.03),V(0,0,zl)),add(piv,V(0,0,zl)),.022);s.cyl(METAL,add(piv,V(0,0,zl)),ZP,.050,.035,.006);s.cap(METAL,add(piv,V(0,0,zl)),V(-.20,1.50,-.62),.022)
+    for i in(0,1):
+        z=1-2*i;el=V(.40,1.225,z*.215);wr=add(el,mul(nrm(V(.93,.34,-z*.16)),LF));D=nrm(V(.90,.42,-z*.10));g=add(wr,mul(D,.076),mul(orth(V(0,0,-z),D),.031));s.grab(i,g,D,V(0,0,-z),sub(el,mul(add(s.sh[i],wr),.5)))
+        ax=orth(UP,D);s.cap(BLACK,add(g,mul(ax,-.075)),add(g,mul(ax,.075)),.0155);s.slab(PAD,V(.49,1.195,z*.205),V(.135,.024,.060),.012,.03,nrm(V(.93,.34)),V(-.34,.93))
+        s.cap(METAL,add(g,mul(ax,-.075)),V(.70,1.16,z*.10),.013);s.cap(METAL,V(.49,1.165,z*.205),V(.70,1.12,z*.06),.015)
+    s.slab(PAD,c.w(.158,1.275,0),V(.105,.028,.125),.014,.035,c.Y,c.X);q=c.w(.19,1.265,0);s.cap(METAL,q,V(.70,1.02,0),.020)
+    s.tube(METAL,[V(.70,1.18,0),V(.76,1.0,0),V(.78,.60,0),V(.74,.22,0),V(.62,.06,0),V(.30,.040,0)],.030)
+    s.slab(IRON,V(-.02,.045,-.02),V(.29,.030,.21),.010,.03);s.box(METAL,V(.05,.022,-.42),V(.03,.022,.24))
+    stack(s,V(.05,0,-.64),XP,1.66,u,.19);s.box(METAL,V(-.18,1.50,-.64),V(.10,.03,.03))
+    fin(s);s.m('gluteo',only=0);s.m('femoral',.75,only=0)
+    if ar:
+        arc(s,[add(piv,V(-1.06*math.sin(x),-1.06*math.cos(x),zf)) for x in[math.radians(mix(10,36,j/8)) for j in range(9)]])
+    return s
