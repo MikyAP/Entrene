@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T23:45:00+01:00",
+  "updated": "2026-12-30T21:20:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -208,23 +208,26 @@
           "s": "D",
           "lvl": "r",
           "txt": "D · Pierna 2",
-          "sub": "Curl femoral el primero · búlgara justo después de la prensa · core a mitad de sesión · hiperextensiones suaves · Scott y press francés a RIR 2, que los brazos vienen cargados del martes · intenta no pasar de 100 min"
+          "sub": "Hecha ✓ · 97 min · brazos, core y laterales pasan a casa el jueves"
         }
       ],
-      "note": "Gemelos: si los notas cargados del pádel, quítalos y ya está. No hay gimnasio hasta el sábado, así que esta es importante. Pregunta el horario del sábado 2 y el domingo 3 si no lo has hecho."
+      "note": "Buen día de pierna. A descansar."
     },
     "2026-12-31": {
       "items": [
         {
           "t": "casa",
           "lvl": "y",
-          "txt": "Casa · torre con gomas y core 35 min",
-          "sub": "Al volver del trabajo · en este orden · descansa 90 s en dominadas y fondos",
+          "txt": "Casa · torre, brazos y core 45-50 min",
+          "sub": "Al volver del trabajo · lleva lo que quedó de la D · curl y tríceps alternados, una serie de cada uno · si vas justo de tiempo, deja las dos últimas para el viernes",
           "ids": [
             "deadhang",
             "scappull",
             "tpullband",
             "tdips",
+            "conccurl",
+            "ohtri1",
+            "hlat",
             "tknee",
             "bandpallof"
           ]
@@ -289,10 +292,10 @@
     "smithsquat": "27,5 kg × 10 · RIR 2 en todas · pies adelantados, bajar a paralelo",
     "rdl": "60 kg × 10 · 3 series iguales · RIR 2, sin llegar al fallo · si las 3 salen limpias, la siguiente 62,5-65",
     "legext": "41 kg · 3 × 15 · PRUEBA en la 3.ª: di cuántas crees que harás y sigue hasta que no salga otra limpia. Apunta RIR 0",
-    "legcurl": "32 kg · 3 series · la 1.ª a RIR 2, descansa 2-3 min · si la 3.ª no llega a 10, hazla con 29,3",
-    "adductor": "68 kg × 15 · última serie hasta RIR 0-1",
-    "abductor": "63 kg × 15 · última serie hasta RIR 0-1",
-    "calf": "40-45 kg × 15-20 · 2-3 series a RIR 2",
+    "legcurl": "34-35 kg (la placa siguiente a 32) × 10-12 · 3 series a RIR 2 (con 32 ya salió 3 × 15)",
+    "adductor": "77-79 kg × 12-15 · 2 series a RIR 1-2 (con 72 salieron 21 al fallo)",
+    "abductor": "65,3 kg × 15 · 2 series · sube cuando salgan las dos a 15 sobrándote 1-2",
+    "calf": "50 kg × 12-20 · 3 series a RIR 2 (con 47,5 salió 20, 20 y 16)",
     "seatedcalf": "45-50 kg · 2 × 15 (vuelta suave)",
     "wristcurl": "11,5 kg × 20 · muñeca cómoda, sin rebotes",
     "reversecurl": "Barra Z · apunta el peso total (barra incluida) · empieza parecido a la recta, ~11,5 kg × 15; si la Z pesa más, lo que te salga a 15 limpias",
@@ -302,8 +305,8 @@
     "fingerextR": "2 × 20",
     "fingerextL": "2 × 20",
     "crosshammer": "Casa de tu padre · 7-8 kg · 2 × 12-15 por brazo dejando 3",
-    "conccurl": "Casa de tu padre · 7-8 kg · 2 × 12-15 por brazo dejando 3",
-    "ohtri1": "Casa de tu padre · 5-6 kg · 2 × 12-15 por brazo dejando 3 · estira bien abajo",
+    "conccurl": "Casa de tu padre · 8 kg · 2 × 12-15 por brazo dejando 2-3",
+    "ohtri1": "Casa de tu padre · 5-6 kg · 2 × 12-15 por brazo dejando 2-3 · estira bien abajo",
     "mobankle": "2 × 10 por pierna · aguanta 2 s con la rodilla en la pared, sin levantar el talón",
     "mobhip": "2 × 6 cambios por lado · lento y con la espalda recta",
     "mobsquat": "2 × 30-45 s abajo · talones en el suelo",
@@ -328,10 +331,10 @@
     "hammercurl": "9 kg × 10-15 · 3 series · la 1.ª a RIR 2 y 2 min de descanso, para que la 3.ª no baje de 10",
     "ohtricepscable": "13,5 kg × 10-12 · 3 series · la 1.ª a RIR 2 y 2 min de descanso, para que la 3.ª no baje de 10",
     "declinecrunch": "17,5 kg × 12-15 · 2-3 series · a mitad de sesión",
-    "hipthrust": "85 kg aprox. × 8-12 · 4 series (con 81 ya llegaste a 15)",
-    "legpress": "57,5-60 kg × 10-12 · 3 series (55 ya salió dos veces a 3 × 12)",
-    "bulgarian": "16 kg en total (dos de 8) × 10-12 por pierna · 2 series",
-    "backext": "10 kg × 15 · 2 series, sin subir esta semana",
+    "hipthrust": "95 kg aprox. × 8-12 · 4 series a RIR 2 (con 86 ya salió 4 × 15)",
+    "legpress": "60 kg × 10-12 · 3 series a RIR 2 (con 57,5 ya salió 2 × 12)",
+    "bulgarian": "18 kg en total (dos de 9) × 8-12 por pierna · 2 series · si no llegas a 8, vuelve a 16",
+    "backext": "15 kg × 15 · 2 series, sin subir todavía",
     "preachercurl": "16-17 kg × 10-12 · 2 series · recorrido completo, estirando abajo",
     "skullcrusher": "15-16 kg × 10-12 · 2 series (con 14 ya salió 2 × 12)",
     "pallof": "15,8 kg × 12 por lado · 3 series",
@@ -342,6 +345,7 @@
     "tdips": "3 × 5-8 · hasta 90° de codo · dejando 2; si no salen 5, aguanta arriba 20 s",
     "tknee": "3 × 10-12 · sin balanceo",
     "bandpallof": "3 × 10-12 por lado · goma morada enganchada a la torre a la altura del pecho · aguanta 2 s con los brazos estirados",
-    "glutekick": "Primer día: empieza ligero y busca el peso con el que te sobren 2 · 2 × 12-15 por pierna"
+    "glutekick": "Primer día: empieza ligero y busca el peso con el que te sobren 2 · 2 × 12-15 por pierna",
+    "hlat": "Casa de tu padre · 6-7 kg por mano · 2 × 15-20 dejando 2"
   }
 }
