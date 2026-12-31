@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T21:20:00+01:00",
+  "updated": "2026-12-31T19:05:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -218,30 +218,28 @@
         {
           "t": "casa",
           "lvl": "y",
-          "txt": "Casa · torre, brazos y core 45-50 min",
-          "sub": "Al volver del trabajo · lleva lo que quedó de la D · curl y tríceps alternados, una serie de cada uno · si vas justo de tiempo, deja las dos últimas para el viernes",
+          "txt": "Casa · torre",
+          "sub": "Hecha ✓ · lo demás no hace falta recuperarlo hoy",
           "ids": [
             "deadhang",
             "scappull",
             "tpullband",
             "tdips",
-            "conccurl",
-            "ohtri1",
-            "hlat",
-            "tknee",
-            "bandpallof"
+            "tknee"
           ]
         }
-      ]
+      ],
+      "note": "La torre es de lo más duro que hay en casa. Por hoy ya está: feliz año."
     },
     "2027-01-01": {
       "items": [
         {
           "t": "casa",
           "lvl": "g",
-          "txt": "Casa · agarre, cuello y movilidad 20 min",
-          "sub": "A la hora que te venga bien · suave",
+          "txt": "Casa · agarre, cuello, movilidad y Pallof 25 min",
+          "sub": "A la hora que te venga bien · suave, que el sábado toca la A",
           "ids": [
+            "bandpallof",
             "gripR",
             "gripL",
             "fingerextR",
@@ -338,13 +336,13 @@
     "preachercurl": "16-17 kg × 10-12 · 2 series · recorrido completo, estirando abajo",
     "skullcrusher": "15-16 kg × 10-12 · 2 series (con 14 ya salió 2 × 12)",
     "pallof": "15,8 kg × 12 por lado · 3 series",
-    "deadhang": "2 × 30-45 s · la 1.ª relajado, la 2.ª con los hombros bajos",
-    "scappull": "2 × 5 · aguanta 1 s arriba, sin doblar los codos",
-    "tpullband": "3 × 5-8 · empieza con la goma morada (si pasas de 8 limpias, negra) · apunta el color en la nota",
+    "deadhang": "2 × 15-20 s · al final, después de las dominadas · suma 2-3 s cada vez",
+    "scappull": "2 × 4-5 · con los pies apoyados en una silla para quitar peso · aguanta 1 s arriba, sin doblar los codos",
+    "tpullband": "3 × 4-6 con la goma azul · las primeras del día, 2 min de descanso, dejando 1-2 · cuando salgan 3 × 8, una goma más fina",
     "negpullup": "3 × 3 · baja en 3-5 s · si no aguantas 2 s, para",
-    "tdips": "3 × 5-8 · hasta 90° de codo · dejando 2; si no salen 5, aguanta arriba 20 s",
-    "tknee": "3 × 10-12 · sin balanceo",
-    "bandpallof": "3 × 10-12 por lado · goma morada enganchada a la torre a la altura del pecho · aguanta 2 s con los brazos estirados",
+    "tdips": "3 × 6-8 · hasta 90° de codo · dejando 2 (con 2 series ya salieron 8 y 8)",
+    "tknee": "3 × 12 · sin balanceo · cuando salgan 3 × 15, piernas más estiradas",
+    "bandpallof": "2 × 10-12 por lado · goma enganchada a la torre a la altura del pecho · aguanta 2 s con los brazos estirados",
     "glutekick": "Primer día: empieza ligero y busca el peso con el que te sobren 2 · 2 × 12-15 por pierna",
     "hlat": "Casa de tu padre · 6-7 kg por mano · 2 × 15-20 dejando 2"
   }
