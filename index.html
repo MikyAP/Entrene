@@ -111,6 +111,9 @@
   .skipwhy{font-size:12.5px;color:var(--muted);margin:10px 2px 4px}
   .ex.skipped{opacity:.55}
   .pit .ptx .pprog{color:var(--work);font-weight:600}
+  .rstat{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin:4px 2px 8px} .rstat b{color:var(--text,inherit)}
+  .rgrid{display:grid;grid-template-columns:repeat(11,1fr);gap:4px} .rd{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:none;color:var(--muted);font:inherit;font-size:11.5px;display:grid;place-items:center;padding:0}
+  button.rd{cursor:pointer;color:inherit} .rd.ok{background:var(--work);border-color:var(--work);color:#fff;font-weight:700} .rd.hoy{border:2px solid var(--work)} .rd.fut{opacity:.4}
   .pit.prog .pchk{border-color:var(--work);color:var(--work)}
   .finish.casa{margin-top:10px}
   .pq{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -1412,7 +1415,7 @@ function planItemState(dt,it,i){const man=((data.planChk||{})[dt]||{})[i];if(man
   if(it.t==='pool'){const p=(data.days[dt]||{}).POOL;return p&&p.largos?'done':'none';}
   return 'none';}
 function planItemDone(dt,it,i){const st=planItemState(dt,it,i);return st==='done'||st==='man';}
-function planPending(){const t=todayKey();const d=PLANDATA&&PLANDATA.days&&PLANDATA.days[t];return !!(d&&d.items&&d.items.some((it,i)=>!planItemDone(t,it,i)));}
+function planPending(){const t=todayKey();if(retoOn(t)&&!(data.reto||{})[t])return true;const d=PLANDATA&&PLANDATA.days&&PLANDATA.days[t];return !!(d&&d.items&&d.items.some((it,i)=>!planItemDone(t,it,i)));}
 const PL_COL={r:'🔴',y:'🟡',g:'🟢'};
 /* Próximos días (desde pasado mañana): una línea por día, se despliega al tocarla */
 function planMoreHTML(from){const D=(PLANDATA&&PLANDATA.days)||{};const lim=new Date(from+'T12:00');lim.setDate(lim.getDate()+7);const to=dkey(lim);
@@ -1427,6 +1430,19 @@ function planDayHTML(dt,label,next){const d=PLANDATA&&PLANDATA.days&&PLANDATA.da
     h+=`<div class="pit${done?' done':''}${st==='prog'?' prog':''}"><button class="ptx" data-pgo="${dt}|${i}"><b>${PL_COL[it.lvl]||''} ${esc(it.txt||'')}</b>${it.sub?`<span>${esc(it.sub)}</span>`:''}${xs?`<span>${esc(xs)}</span>`:''}${st==='prog'?`<span class="pprog">◐ En curso · ${it.t==='gym'?'pulsa Finalizar sesión al acabar':'pulsa Finalizar casa al acabar'}</span>`:''}</button>${next?'':`<button class="pchk" data-pchk="${dt}|${i}" aria-label="Marcar hecho">${done?'✓':st==='prog'?'◐':''}</button>`}</div>`;});
   if(d.note)h+=`<div class="pnote">💬 ${esc(d.note)}</div>`;
   return h+'</div>';}
+/* Reto diario: una más cada día. Se activa con plan.json -> reto:{desde:'YYYY-MM-DD', hasta?}. Lo hecho se guarda en data.reto[fecha]=1 */
+function retoOn(dt){const R=PLANDATA&&PLANDATA.reto;return !!(R&&R.desde&&dt>=R.desde&&(!R.hasta||dt<=R.hasta));}
+function retoN(dt){return daysBetween(PLANDATA.reto.desde,dt)+1;}
+function retoTxt(n){return n===1?'1 flexión y 1 abdominal':n+' flexiones y '+n+' abdominales';}
+function retoPrev(dt){const d=new Date(dt+'T12:00');d.setDate(d.getDate()-1);return dkey(d);}
+function retoRacha(t){const D=data.reto||{};let k=D[t]?t:retoPrev(t),n=0;while(retoOn(k)&&D[k]){n++;k=retoPrev(k);}return n;}
+function retoHTML(t){if(!retoOn(t))return '';const D=data.reto||{};const n=retoN(t);const ok=!!D[t];const ra=retoRacha(t);let tot=0;Object.keys(D).forEach(k=>{if(retoOn(k)&&k<=t)tot+=retoN(k);});
+  const d0=new Date(t+'T12:00');const last=new Date(d0.getFullYear(),d0.getMonth()+1,0).getDate();let g='';
+  for(let i=1;i<=last;i++){const k=t.slice(0,8)+String(i).padStart(2,'0');const can=retoOn(k)&&k<=t;g+=can?`<button class="rd${D[k]?' ok':''}${k===t?' hoy':''}" data-reto="${k}" aria-label="Día ${i}">${i}</button>`:`<span class="rd fut">${i}</span>`;}
+  return `<div class="pcard"><div class="pcard-h"><b>🎯 Reto del año</b><small>Día ${n} · una más cada día</small></div>
+    <div class="pit${ok?' done':''}"><div class="ptx"><b>${retoTxt(n)}</b><span>${ok?'Hecho. Mañana: '+(n+1)+' y '+(n+1):'Hoy, cuando quieras'}</span></div><button class="pchk" data-reto="${t}" aria-label="Marcar reto hecho">${ok?'✓':''}</button></div>
+    <div class="rstat"><span>🔥 <b>${ra}</b> ${ra===1?'día seguido':'días seguidos'}</span><span>Llevas <b>${tot}</b> de cada</span></div>
+    <div class="rgrid">${g}</div><div class="pm-h">¿Se te olvidó marcar un día? Toca su número.</div></div>`;}
 function weekQuotas(dt){const mon=weekMon(dt);const days=[];for(let k=0;k<7;k++){const d=new Date(mon+'T12:00');d.setDate(d.getDate()+k);days.push(dkey(d));}
   const cnt=f=>days.filter(f).length;const G=data.days;
   const gym=cnt(x=>['A','B','C','D'].some(s=>anyFilled(x,s)));
@@ -1448,7 +1464,7 @@ function renderPlan(){const t=todayKey();const tm=new Date(t+'T12:00');tm.setDat
   let h=`<div class="pl-wrap"><div class="pcard"><div class="pcard-h"><b>📅 Plan</b><small>${cw==='madre'?'🏠 Semana en casa de tu madre · rueda, 5 kg':'🏠 Semana en casa de tu padre · torre, hasta 12,5 kg'}</small></div>
     ${planDayHTML(t,'Hoy · '+fd(t),false)}${planDayHTML(m,'Mañana · '+fd(m),true)}${planMoreHTML(m)}
     <div class="pfoot"><span>${up?'Actualizado '+up.toLocaleDateString('es-ES',{day:'numeric',month:'short'})+' '+up.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}):'Sin descargar aún'}</span><button data-preload>↻ Actualizar</button></div></div>
-    <div class="pcard psend"><div class="pcard-h"><b>📤 Enviar a Claude</b><small>${data.planSent?'Último envío: '+new Date(data.planSent+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'Aún no has enviado nada'}</small></div>
+    ${retoHTML(t)}<div class="pcard psend"><div class="pcard-h"><b>📤 Enviar a Claude</b><small>${data.planSent?'Último envío: '+new Date(data.planSent+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'Aún no has enviado nada'}</small></div>
       <textarea id="psNote" placeholder="Nota opcional: mañana no puedo ir, tengo pádel, me molesta…"></textarea>
       <button class="pbtn" data-psend>📤 Copiar datos y abrir el chat</button>
       <small>Copia lo apuntado desde el último envío (con tu nota) y abre el chat. Allí solo tienes que pegar y enviar.</small></div>
@@ -1456,6 +1472,7 @@ function renderPlan(){const t=todayKey();const tm=new Date(t+'T12:00');tm.setDat
     <p class="save-note">El plan lo actualiza Claude según lo que le cuentes. Toca un elemento para ir a esa sesión; el círculo se marca solo al apuntar, o tócalo si lo hiciste sin apuntarlo.</p></div>`;
   viewEl.innerHTML=h;
   viewEl.querySelectorAll('[data-pchk]').forEach(b=>b.onclick=()=>{const [dt,i]=b.dataset.pchk.split('|');data.planChk=data.planChk||{};const o=data.planChk[dt]=data.planChk[dt]||{};if(o[i])delete o[i];else o[i]=1;queueSave();render();});
+  viewEl.querySelectorAll('[data-reto]').forEach(b=>b.onclick=()=>{const k=b.dataset.reto;data.reto=data.reto||{};if(data.reto[k])delete data.reto[k];else data.reto[k]=1;queueSave();render();});
   viewEl.querySelectorAll('[data-pgo]').forEach(b=>b.onclick=()=>{const [dt,i]=b.dataset.pgo.split('|');const it=PLANDATA.days[dt].items[+i];
     if(it.t==='gym'&&SESSIONS[it.s]){current=it.s;}else if(it.t==='casa'){current='GRIP';data.gripBlk=it.ids&&it.ids.length?'hoy':(it.b!=null?it.b:data.gripBlk);}else if(it.t==='pool'){current='POOL';}else return;
     activeDate=dt;view='entreno';render();window.scrollTo(0,0);});
@@ -1464,7 +1481,7 @@ function renderPlan(){const t=todayKey();const tm=new Date(t+'T12:00');tm.setDat
 function planReport(from,to){if(!PLANDATA||!PLANDATA.days)return '';const ds=Object.keys(PLANDATA.days).filter(d=>d>=from&&d<=to).sort();if(!ds.length)return '';
   const W={done:'✓',man:'✓',prog:'◐',none:'✗'};
   return '\nPLAN\n'+ds.map(d=>{const dd=new Date(d+'T12:00');const lab=cap(dd.toLocaleDateString('es-ES',{weekday:'short'}).replace('.',''))+' '+dd.getDate();
-    return lab+': '+(PLANDATA.days[d].items||[]).map((it,i)=>{const st=planItemState(d,it,i);return W[st]+' '+it.txt+(st==='man'?' (marcado a mano)':st==='prog'?' (sin finalizar)':'');}).join(' · ');}).join('\n')+'\n';}
+    return lab+': '+(PLANDATA.days[d].items||[]).map((it,i)=>{const st=planItemState(d,it,i);return W[st]+' '+it.txt+(st==='man'?' (marcado a mano)':st==='prog'?' (sin finalizar)':'');}).concat(retoOn(d)?[((data.reto||{})[d]?'✓':'✗')+' Reto '+retoN(d)]:[]).join(' · ');}).join('\n')+'\n';}
 const CLAUDE_CHAT='https://claude.ai/code/session_01EnDQDvkCxmwYHSWuk3Lmpc';
 function sendToClaude(btn){const t=todayKey();let from=data.planSent;if(!from){const d=new Date(t+'T12:00');d.setDate(d.getDate()-3);from=dkey(d);}
   const note=(document.getElementById('psNote')||{}).value||'';

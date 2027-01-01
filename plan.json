@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T19:27:00+01:00",
+  "updated": "2027-01-01T18:25:00+01:00",
   "days": {
     "2026-12-21": {
       "items": [
@@ -345,5 +345,8 @@
     "bandpallof": "2 × 10-12 por lado · goma enganchada a la torre a la altura del pecho · aguanta 2 s con los brazos estirados",
     "glutekick": "Primer día: empieza ligero y busca el peso con el que te sobren 2 · 2 × 12-15 por pierna",
     "hlat": "Casa de tu padre · 6-7 kg por mano · 2 × 15-20 dejando 2"
+  },
+  "reto": {
+    "desde": "2027-01-01"
   }
 }
